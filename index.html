@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b0d10;--ink:#eef1f4;--mute:#9aa3ad;--line:#23272d;--red:#c6ff3d;--on:#0b0d10;--card:#14181d;--hi:#ffd400}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:56px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Cairo,Tajawal,sans-serif;line-height:1.25;margin:0}
 a{color:inherit}
@@ -19,6 +20,25 @@ a{color:inherit}
 </style>
 </head>
 <body>
+
+<style>
+.live{position:sticky;top:0;z-index:40;background:#000;border-bottom:1px solid var(--line);font-size:14px}
+.live .wrap{display:flex;align-items:center;gap:12px;min-height:44px}
+.live .lb{flex:none;display:flex;align-items:center;gap:7px;font:900 14px Cairo,sans-serif;color:var(--red)}
+.live .lb i{width:9px;height:9px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 0 rgba(255,59,59,.7);animation:pulse 1.6s infinite}
+.live .lb.next{color:var(--mute)}.live .lb.next i{background:var(--mute);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
+.live .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 0}
+.live .row::-webkit-scrollbar{display:none}
+.live a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;color:#eee;background:#14181d;border:1px solid #23272d;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.live a:hover{border-color:var(--red)}
+.live a b{font:900 14px Cairo,sans-serif;color:var(--red);direction:ltr}
+.live a small{color:#9aa3ad;font-size:12px}
+.live a .mn{font-size:11px;color:var(--on);background:var(--red);border-radius:4px;padding:0 5px;font-weight:700}
+.live .all{flex:none;margin-inline-start:auto;color:#9aa3ad;font-size:13px;text-decoration:underline;background:none;border:0;padding:0 4px}
+</style>
+<div class="live" id="live" aria-label="مباريات مباشرة"><div class="wrap"><span class="lb" id="liveLb"><i></i>مباشر الآن</span><div class="row" id="liveRow"></div><a class="all" href="#matches">كل المباريات</a></div></div>
+
 
 <style>
 header{background:#07090b;color:#fff;border-bottom:3px solid var(--red)}
@@ -1482,6 +1502,21 @@ function mx(){
 mxBar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mg=b.dataset.g;mxBar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));mx()});
 mx();
 const mxTimer=setInterval(mx,60000);
+
+const liveRow=document.getElementById('liveRow'),liveLb=document.getElementById('liveLb');
+function liveStrip(){
+  const now=cairoNow(),today=now.d===MD.date;
+  const all=MD.comps.flatMap(c=>c.m.map(([h,a,t,u,sc])=>{const ko=(+t.slice(0,2))*60+(+t.slice(3,5));return {c:c.n,h,a,t,u,sc,ko,dm:today?now.m-ko:(now.d>MD.date?9999:-9999)}}));
+  const live=all.filter(x=>x.dm>=0&&x.dm<=115).sort((x,y)=>x.ko-y.ko);
+  let list=live,next=false;
+  if(!live.length){list=all.filter(x=>x.dm<0).sort((x,y)=>x.ko-y.ko).slice(0,8);next=true;}
+  liveLb.className='lb'+(next?' next':'');
+  liveLb.innerHTML='<i></i>'+(next?(list.length?'المباريات القادمة':'لا مباريات الآن'):'مباشر الآن');
+  liveRow.innerHTML=list.map(x=>{const fresh=x.sc&&now.m-snapM<20;const mid=next?esc(x.t):(fresh?esc(x.sc.replace('-',' - ')):'×');const mn=next?'':'<span class="mn">مباشر</span>';return `<a href="${safe(x.u)}" target="_blank" rel="noopener" title="${esc(x.c)}">${mn}<span>${esc(x.h)}</span><b>${mid}</b><span>${esc(x.a)}</span><small>${esc(x.c)}</small></a>`}).join('');
+}
+liveStrip();
+const liveTimer=setInterval(liveStrip,60000);
+
 
 const VD=JSON.parse(document.getElementById('videoData').textContent);
 const VC={bein:'#5b2a86',thmanyah:'#1f5f4a',on:'#8a1c1c',koraplus:'#1d4f91'};
