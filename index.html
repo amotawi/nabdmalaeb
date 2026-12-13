@@ -2028,7 +2028,7 @@ function liveStrip(){
   const now=cairoNow(),today=now.d===MD.date;
   const all=MD.comps.flatMap(c=>c.m.map(mm=>{const [h,a,t,u,sc]=mm;const ko=(+t.slice(0,2))*60+(+t.slice(3,5)),dm=today?now.m-ko:(now.d>MD.date?9999:-9999);const r=today?lsState(mm,dm):{st:dm>0?'post':'pre',est:true};return {c:c.n,h,a,t,u,sc,ko,dm,r}}));
   const fz=x=>(isFav(x.h)||isFav(x.a))?0:1;
-  const live=all.filter(x=>x.r.st==='in').sort((x,y)=>fz(x)-fz(y)||x.ko-y.ko);
+  const live=all.filter(x=>x.r.st==='in').sort((x,y)=>fz(x)-fz(y)||(x.r.est?1:0)-(y.r.est?1:0)||x.ko-y.ko);
   let list=live,next=false;
   if(!live.length){list=all.filter(x=>x.r.st==='pre').sort((x,y)=>fz(x)-fz(y)||x.ko-y.ko).slice(0,8);next=true;}
   liveLb.className='lb'+(next?' next':'');
