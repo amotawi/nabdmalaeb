@@ -245,6 +245,20 @@ footer a{color:#fff;text-decoration-color:var(--red)}
 footer p{margin:6px 0;color:#aaa;max-width:70ch}
 </style>
 <div class="wrap" id="adBot" data-slot="2"></div>
+<style>
+.np{position:fixed;inset-inline:12px;bottom:12px;z-index:60;max-width:460px;margin-inline:auto;background:#14181d;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
+.np.on{display:block;animation:npin .3s ease-out}
+@keyframes npin{from{transform:translateY(20px);opacity:0}}
+.np b{font:900 17px Cairo,sans-serif;display:block}
+.np p{margin:4px 0 12px;font-size:14px;color:var(--mute)}
+.np .bs{display:flex;gap:8px}
+.np button{font:700 15px Cairo,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;border:1px solid var(--line)}
+.np .y{background:var(--red);color:var(--on);border-color:var(--red)}
+.np .n{background:none;color:var(--ink)}
+.np button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+</style>
+<div class="np" id="np" role="dialog" aria-labelledby="npT"><b id="npT">فعّل إشعارات نبض الملاعب</b><p>نبّهك عند انطلاق المباريات الكبرى وأنت تتصفح الموقع.</p><div class="bs"><button class="y" id="npY">تفعيل</button><button class="n" id="npN">لا شكراً</button></div></div>
+
 <footer><div class="wrap">
   <h3>المصادر</h3>
   <ul id="srcList"></ul>
@@ -1879,6 +1893,26 @@ function liveStrip(){
 }
 liveStrip();
 const liveTimer=setInterval(liveStrip,60000);
+
+const NP_KEY='nbd-notify';
+const npGet=()=>{try{return localStorage.getItem(NP_KEY)}catch(e){return null}};
+const npSet=v=>{try{localStorage.setItem(NP_KEY,v)}catch(e){}};
+const npOK=('Notification' in window)&&window.self===window.top;
+const npEl=document.getElementById('np');
+if(npOK&&Notification.permission==='default'&&!npGet()){setTimeout(()=>npEl.classList.add('on'),4000)}
+document.getElementById('npN').addEventListener('click',()=>{npSet('no');npEl.classList.remove('on')});
+document.getElementById('npY').addEventListener('click',async()=>{npEl.classList.remove('on');let p='denied';try{p=await Notification.requestPermission()}catch(e){}npSet(p==='granted'?'yes':'no');if(p==='granted'){try{new Notification('نبض الملاعب',{body:'تم تفعيل الإشعارات ✅',lang:'ar',dir:'rtl'})}catch(e){}}});
+function npKickoffs(){
+  if(!npOK||Notification.permission!=='granted')return;
+  const now=cairoNow();if(now.d!==MD.date)return;
+  let sent={};try{sent=JSON.parse(localStorage.getItem('nbd-sent')||'{}')}catch(e){}
+  for(const c of MD.comps)for(const [h,a,t,u] of c.m){const ko=(+t.slice(0,2))*60+(+t.slice(3,5)),dm=now.m-ko,id=MD.date+'|'+h+'|'+a;
+    if(dm>=0&&dm<=5&&!sent[id]){sent[id]=1;try{const n=new Notification('⚽ انطلقت المباراة',{body:h+' × '+a+' — '+c.n,lang:'ar',dir:'rtl',tag:id});n.onclick=()=>{window.open(u,'_blank')}}catch(e){}}}
+  try{localStorage.setItem('nbd-sent',JSON.stringify(sent))}catch(e){}
+}
+npKickoffs();
+const npTimer=setInterval(npKickoffs,60000);
+
 
 
 const VD=JSON.parse(document.getElementById('videoData').textContent);
