@@ -35,7 +35,7 @@ a{color:inherit}
 .live a b{font:900 14px Cairo,sans-serif;color:var(--red);direction:ltr}
 .live a small{color:#9aa3ad;font-size:12px}
 .live a .mn{font-size:11px;color:var(--on);background:var(--red);border-radius:4px;padding:0 5px;font-weight:700}
-.live .all{flex:none;margin-inline-start:auto;color:#9aa3ad;font-size:13px;text-decoration:underline;background:none;border:0;padding:0 4px}
+.live .all{flex:none;margin-inline-start:auto;color:#9aa3ad;font-size:13px;text-decoration:underline;background:none;border:0;padding:0 6px;min-height:44px;display:flex;align-items:center;border-radius:0}
 </style>
 <div class="live" id="live" aria-label="مباريات مباشرة"><div class="wrap"><span class="lb" id="liveLb"><i></i>مباشر الآن</span><div class="row" id="liveRow"></div><a class="all" href="#matches">كل المباريات</a></div></div>
 
@@ -99,7 +99,9 @@ nav.cats button:focus-visible,.chip:focus-visible,input:focus-visible{outline:3p
 .ad.city .bt{background:#f5c400;color:#0a2350}
 .ad.city::after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;border:26px solid rgba(245,196,0,.18);z-index:-1}
 .ad.zam{background:#fff;color:#111}
-.ad.zam::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 0 62%,#d0021b 62% 67%,transparent 67% 72%,#d0021b 72% 77%,transparent 77%)}
+.ad.zam::before{content:"";position:absolute;top:0;bottom:0;inset-inline-end:0;width:70px;z-index:-1;background:linear-gradient(105deg,transparent 0 20%,#d0021b 20% 40%,transparent 40% 55%,#d0021b 55% 75%,transparent 75%)}
+.ad.zam .in{padding-inline-end:84px}
+.ad.zam .lbl{inset-inline-end:auto;inset-inline-start:8px}
 .ad.zam .ic{background:#d0021b}.ad.zam .bt{background:#d0021b;color:#fff}.ad.zam .lbl{background:rgba(0,0,0,.6)}
 .ad.med{background:linear-gradient(120deg,#0b555c,#0E6B73)}
 .ad.med .bt{background:#fff;color:#0E6B73}
@@ -150,7 +152,7 @@ nav.cats button:focus-visible,.chip:focus-visible,input:focus-visible{outline:3p
 .m .s.live{color:var(--on);background:var(--red);border-radius:4px;padding:0 4px}
 .m .s.done{color:var(--hi)}
 .mx .foot{color:#999;font-size:14px;margin-top:14px}
-.mx .foot a{color:#fff}
+.mx .foot a{color:#fff;display:inline-block;padding:10px 2px}
 </style>
 <section class="mx" id="matches"><div class="wrap">
   <h2>مباريات اليوم</h2>
@@ -236,7 +238,8 @@ nav.cats button:focus-visible,.chip:focus-visible,input:focus-visible{outline:3p
 <style>
 footer{background:#07090b;border-top:3px solid var(--red);color:#ddd;padding:30px 0 40px;font-size:15px}
 footer h3{color:#fff;font-size:18px;margin-bottom:10px}
-footer ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px 22px}
+footer ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:0 22px}
+footer ul a{display:inline-flex;align-items:center;min-height:44px}
 footer a{color:#fff;text-decoration-color:var(--red)}
 footer p{margin:6px 0;color:#aaa;max-width:70ch}
 </style>
