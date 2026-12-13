@@ -159,7 +159,8 @@ nav.cats button:focus-visible,.chip:focus-visible,input:focus-visible{outline:3p
 .m:hover{background:#202020}
 .m .h{text-align:start;font-weight:700}.m .a{text-align:end;font-weight:700}
 .tb{position:relative;flex:none;width:26px;height:26px;border-radius:50%;background:var(--bc);color:#fff;display:inline-grid;place-items:center;font:900 12px/1 Cairo,sans-serif;overflow:hidden}
-.tb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:2px}
+.tb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:2px;opacity:0;transition:opacity .2s}
+.tb img.ok{opacity:1}
 .m .h,.m .a{display:flex;align-items:center;gap:8px;min-width:0}.m .a{justify-content:flex-end}
 .m .tn{overflow:hidden;text-overflow:ellipsis}
 .live .tw{display:flex;align-items:center;gap:8px;min-width:0}.live .tw>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2266,7 +2267,7 @@ const LS={};let lsAt=0;
 const LOGO={};
 const lgSm=u=>{const m=/^https:\/\/a\.espncdn\.com(\/i\/teamlogos\/[\w\/.-]+\.png)$/.exec(u||'');return m?'https://a.espncdn.com/combiner/i?img='+m[1]+'&w=64&h=64':''};
 const BC=['#1d4f91','#8a1c1c','#1f5f4a','#6b4a0c','#4b1f7a','#0e5a6b','#7a1050','#2a3f5c'];
-const badge=(name,url)=>{const n=String(name||'').replace(/^(ال)/,'').trim();let k=0;for(const c of String(name))k=(k*31+c.charCodeAt(0))>>>0;const src=lgSm(url);return `<span class="tb" style="--bc:${BC[k%BC.length]}">${esc(n.charAt(0)||'?')}${src?`<img src="${src}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`};
+const badge=(name,url)=>{const n=String(name||'').replace(/^(ال)/,'').trim();let k=0;for(const c of String(name))k=(k*31+c.charCodeAt(0))>>>0;const src=lgSm(url);return `<span class="tb" style="--bc:${BC[k%BC.length]}">${esc(n.charAt(0)||'?')}${src?`<img src="${src}" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()">`:''}</span>`};
 const logoOf=(m,side)=>{const e=espnOf(m);return e&&LOGO[e[1]]?LOGO[e[1]][side]:''};
 async function loadAllLeagues(){const lg=new Set();for(const c of MD.comps)for(const m of c.m){const e=espnOf(m);if(e)lg.add(e[0])}
   const ds=MD.date.replace(/-/g,'');
