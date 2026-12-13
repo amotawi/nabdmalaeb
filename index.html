@@ -57,6 +57,9 @@ nav.cats .wrap{display:flex;gap:4px;padding-block:6px;scrollbar-width:none}
 nav.cats .wrap::-webkit-scrollbar{display:none}
 nav.cats button{flex:none;font:700 15px Cairo,sans-serif;color:#ddd;background:none;border:0;padding:10px 14px;min-height:44px;border-radius:6px;cursor:pointer}
 nav.cats button[aria-pressed=true]{background:var(--red);color:var(--on)}
+nav.cats .vl{flex:none;display:inline-flex;align-items:center;gap:7px;font:700 15px Cairo,sans-serif;color:#fff;text-decoration:none;padding:0 14px;min-height:44px;border-radius:6px;background:#1d2229;border:1px solid #2a2f36}
+nav.cats .vl::before{content:"";border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--red)}
+nav.cats .vl:hover,nav.cats .vl:focus-visible{border-color:var(--red);outline:none}
 nav.cats button:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 </style>
 <header>
@@ -1922,7 +1925,7 @@ document.getElementById('leadM').innerHTML=`<span class="src">${esc(S[L.s].n)}</
 document.getElementById('top5').innerHTML=items.slice(1,6).map(x=>`<li><div><a href="${safe(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="meta"><span>${esc(S[x.s].n)}</span><span>${esc(when(x.d))}</span></div></div></li>`).join('');
 
 const cats=document.getElementById('cats');
-cats.innerHTML=CATS.filter(([k])=>k==='all'||items.some(x=>x.c===k)).map(([k,n])=>`<button data-c="${k}" aria-pressed="${k===st.cat}">${esc(n)}</button>`).join('');
+cats.innerHTML='<a class="vl" href="#videos">فيديوهات</a>'+CATS.filter(([k])=>k==='all'||items.some(x=>x.c===k)).map(([k,n])=>`<button data-c="${k}" aria-pressed="${k===st.cat}">${esc(n)}</button>`).join('');
 const srcs=document.getElementById('srcs');
 srcs.innerHTML=[['all','كل المصادر'],...Object.entries(S).map(([k,v])=>[k,v.n])].map(([k,n])=>`<button class="chip" data-s="${k}" aria-pressed="${k===st.src}">${esc(n)}</button>`).join('');
 
