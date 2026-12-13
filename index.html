@@ -139,7 +139,7 @@ nav.cats button:focus-visible,.chip:focus-visible,input:focus-visible{outline:3p
     </svg>
     <div class="tx"><h2 id="leadT"></h2><div class="meta" id="leadM"></div></div>
   </a>
-  <aside class="side"><h3>الأحدث الآن</h3><ol id="top5"></ol></aside>
+  <aside class="side"><h3 id="sideH">الأحدث الآن</h3><ol id="top5"></ol></aside>
 </div></section>
 
 <style>
@@ -251,7 +251,7 @@ nav.cats button:focus-visible,.chip:focus-visible,input:focus-visible{outline:3p
 .empty{padding:40px 0;text-align:center;color:var(--mute)}
 </style>
 <main class="wrap">
-  <h2 style="font-size:32px;padding-top:28px">كل الأخبار</h2>
+  <h2 id="allH" style="font-size:32px;padding-top:28px">كل الأخبار</h2>
   <div class="tools">
     <input id="q" type="search" placeholder="ابحث عن نادٍ أو لاعب… مثل الأهلي، صلاح، برشلونة" aria-label="بحث">
     <div class="chips" id="srcs" role="group" aria-label="المصدر"></div>
@@ -2187,12 +2187,19 @@ document.getElementById('upd').textContent='آخر تحديث: '+when(D.updated)
 document.getElementById('srcList').innerHTML=Object.values(S).map(x=>`<li><a href="${safe(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a></li>`).join('');
 document.getElementById('note').textContent='عدد الأخبار في هذه النسخة: '+items.length+' من '+Object.keys(S).length+' مصادر. أوقات بعض الأخبار تقريبية حسب ما يعرضه الموقع المصدر.';
 
-const L=items[0];
-const lead=document.getElementById('lead');lead.href=safe(L.u);
-if(L.im){const sv=lead.querySelector('svg.art');const im=document.createElement('img');im.className='art photo';im.alt='';im.src='img/'+L.im;im.onerror=()=>im.replaceWith(sv);sv.replaceWith(im);}
-document.getElementById('leadT').textContent=L.t;
-document.getElementById('leadM').innerHTML=`<span class="src">${esc(S[L.s].n)}</span><span>${esc(CN[L.c])}</span><span>${esc(when(L.d))}</span><span>اقرأ الخبر من المصدر ←</span>`;
-document.getElementById('top5').innerHTML=items.slice(1,6).map(x=>`<li><div><a href="${safe(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="meta"><span>${esc(S[x.s].n)}</span><span>${esc(when(x.d))}</span></div></div></li>`).join('');
+const lead=document.getElementById('lead'),leadSvg=lead.querySelector('svg.art');
+function hero(){
+  const hl=items.filter(x=>st.cat==='all'||x.c===st.cat);if(!hl.length)return;
+  const L=hl[0];lead.href=safe(L.u);
+  const art=lead.querySelector('.art');
+  if(L.im){if(art.tagName==='IMG')art.src='img/'+L.im;else{const im=document.createElement('img');im.className='art photo';im.alt='';im.src='img/'+L.im;im.onerror=()=>im.replaceWith(leadSvg);art.replaceWith(im);}}
+  else if(art.tagName==='IMG')art.replaceWith(leadSvg);
+  document.getElementById('leadT').textContent=L.t;
+  document.getElementById('leadM').innerHTML=`<span class="src">${esc(S[L.s].n)}</span><span>${esc(CN[L.c])}</span><span>${esc(when(L.d))}</span><span>اقرأ الخبر من المصدر ←</span>`;
+  document.getElementById('top5').innerHTML=hl.slice(1,6).map(x=>`<li><div><a href="${safe(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="meta"><span>${esc(S[x.s].n)}</span><span>${esc(when(x.d))}</span></div></div></li>`).join('');
+  document.getElementById('sideH').textContent=st.cat==='all'?'الأحدث الآن':'الأحدث في '+CN[st.cat];
+  document.getElementById('allH').textContent=st.cat==='all'?'كل الأخبار':'أخبار '+CN[st.cat];
+}
 
 const cats=document.getElementById('cats');
 cats.innerHTML=CATS.filter(([k])=>k==='all'||items.some(x=>x.c===k)).map(([k,n])=>`<button data-c="${k}" aria-pressed="${k===st.cat}">${esc(n)}</button>`).join('');
@@ -2207,7 +2214,7 @@ function draw(){
   grid.innerHTML=list.length?list.map(x=>`<a class="card" href="${safe(x.u)}" target="_blank" rel="noopener"><div class="ph" style="--sc:${SC[x.s]||'#1d2229'}">${x.im?`<img src="img/${x.im}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="nm">${esc(S[x.s].n)}</span></div><div class="tx"><div><div class="cat">${esc(CN[x.c])}</div><h3>${esc(x.t)}</h3></div><div class="meta"><span class="src">${esc(S[x.s].n)}</span><span>${esc(when(x.d))}</span><span class="go">المصدر ↗</span></div></div></a>`).join(''):'<div class="empty">لا توجد أخبار مطابقة. جرّب كلمة أخرى أو قسمًا آخر.</div>';
   feedAds();
 }
-cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;cats.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;cats.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();hero();const hr=document.querySelector('.hero');if(hr.getBoundingClientRect().top<0)hr.scrollIntoView({behavior:'smooth'})});
 srcs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.src=b.dataset.s;srcs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem('nbd-src',st.src)}catch(_){}draw()});
 document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
 
@@ -2219,6 +2226,7 @@ const adOff=0;
 document.querySelectorAll('[data-slot]').forEach(el=>{el.innerHTML=adHTML(AD[(+el.dataset.slot+adOff)%AD.length])});
 const feedAds=()=>{let n=0;grid.querySelectorAll('.card').forEach((c,i)=>{if(i>0&&i%9===0){c.insertAdjacentHTML('beforebegin',adHTML(AD[(n++ +3)%AD.length]))}})};
 draw();
+hero();
 
 const POP=[['الأهلي'],['الزمالك'],['بيراميدز'],['المصري'],['الإسماعيلي'],['منتخب مصر','مصر'],['ريال مدريد'],['برشلونة'],['أتلتيكو مدريد','اتلتيكو مدريد'],['ليفربول'],['مانشستر سيتي'],['مانشستر يونايتد'],['أرسنال','آرسنال'],['تشيلسي','تشلسي'],['توتنهام'],['باريس سان جيرمان','سان جيرمان'],['بايرن ميونيخ'],['يوفنتوس'],['إنتر','إنتر ميلان'],['ميلان','إيه سي ميلان'],['نابولي'],['الهلال'],['النصر'],['الاتحاد'],['الترجي','الترجى الرياضي'],['الوداد','الوداد الرياضي','الوداد البيضاوي'],['طرابزون سبور'],['فنربخشة']];
 const nrm=s=>String(s).replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
