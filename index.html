@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نبض الملاعب</title>
+<meta name="claude:search" content="An Arabic-language sports news aggregator page with right-to-left layout. Readers browse the latest football and sports headlines gathered from several Arabic sports websites, filter them by source, league or keyword, and open each original article through its link. Dark night-mode broadcast-style front page with neon-lime highlights with a large lead story, like a sports portal or news digest.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d10;--ink:#eef1f4;--mute:#9aa3ad;--line:#23272d;--red:#c6ff3d;--on:#0b0d10;--card:#14181d;--hi:#ffd400}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,Tajawal,sans-serif;line-height:1.25;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#07090b;color:#fff;border-bottom:3px solid var(--red)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
+.logo{color:var(--red);display:flex;align-items:center;gap:10px;font:900 30px/1 Cairo,sans-serif;text-decoration:none}
+.logo svg{width:38px;height:38px}
+.upd{font-size:14px;opacity:.92}
+nav.cats{background:#0f1215;color:#fff}
+nav.cats .wrap{display:flex;gap:4px;padding-block:6px}
+nav.cats button{flex:none;font:700 15px Cairo,sans-serif;color:#ddd;background:none;border:0;padding:10px 14px;min-height:44px;border-radius:6px;cursor:pointer}
+nav.cats button[aria-pressed=true]{background:var(--red);color:var(--on)}
+nav.cats button:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+</style>
+<header>
+  <div class="wrap top">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 11l7 5-2.7 8.3h-8.6L13 16z" fill="#111"/><path d="M20 2v9M27 16l8.5-3M24.3 24.3l5 7.5M15.7 24.3l-5 7.5M13 16l-8.5-3" stroke="#111" stroke-width="1.6"/></svg>
+      نبض الملاعب
+    </a>
+    <div class="upd" id="upd"></div>
+  </div>
+  <nav class="cats" aria-label="الأقسام"><div class="wrap scroll" id="cats"></div></nav>
+</header>
+
+<style>
+.hero{padding:26px 0 30px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+.lead{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);color:#fff;border-radius:10px;overflow:hidden}
+.lead .art{aspect-ratio:16/8;display:block;width:100%}
+.lead .tx{padding:18px 20px 22px}
+.lead h2{font-size:clamp(24px,3.4vw,38px);font-weight:900}
+.lead:hover h2{text-decoration:underline;text-decoration-color:var(--red)}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:10px}
+.lead .meta{color:#bbb}
+.src{font-weight:700;color:var(--on);background:var(--red);padding:1px 9px;border-radius:4px;font-size:13px}
+.side h3{font-size:18px;border-bottom:3px solid var(--red);padding-bottom:6px;margin-bottom:6px}
+.side ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.side li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:11px 0;border-bottom:1px solid var(--line)}
+.side li::before{content:counter(n);font:900 26px/1 Cairo,sans-serif;color:var(--red)}
+.side a{text-decoration:none;font-weight:700;font-size:16px;font-family:Cairo,sans-serif;line-height:1.45}
+.side a:hover{color:var(--red)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero"><div class="wrap">
+  <a class="lead" id="lead" target="_blank" rel="noopener">
+    <svg class="art" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3b22"/><stop offset="1" stop-color="#1f7a3f"/></linearGradient>
+      <radialGradient id="l" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <rect width="800" height="400" fill="url(#g)"/>
+      <g fill="#ffffff" opacity=".05"><rect x="0" width="80" height="400"/><rect x="160" width="80" height="400"/><rect x="320" width="80" height="400"/><rect x="480" width="80" height="400"/><rect x="640" width="80" height="400"/></g>
+      <g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3"><rect x="30" y="30" width="740" height="340"/><line x1="400" y1="30" x2="400" y2="370"/><circle cx="400" cy="200" r="60"/><rect x="30" y="110" width="110" height="180"/><rect x="660" y="110" width="110" height="180"/><rect x="30" y="160" width="40" height="80"/><rect x="730" y="160" width="40" height="80"/></g>
+      <circle cx="400" cy="200" r="5" fill="#fff"/>
+      <g transform="translate(560 250)"><circle r="26" fill="#fff"/><path d="M0-10l9.5 7-3.6 11h-11.8l-3.6-11z" fill="#111"/></g>
+      <rect width="800" height="400" fill="url(#l)"/>
+    </svg>
+    <div class="tx"><h2 id="leadT"></h2><div class="meta" id="leadM"></div></div>
+  </a>
+  <aside class="side"><h3>الأحدث الآن</h3><ol id="top5"></ol></aside>
+</div></section>
+
+<style>
+.mx{background:#07090b;border-block:1px solid var(--line);color:#fff;padding:28px 0 34px}
+.mx h2{font-size:clamp(26px,3vw,34px)}
+.mx .sub{color:#bbb;font-size:15px;margin:6px 0 16px;max-width:75ch}
+.mx .bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.mx .bar button{font:700 14px Cairo,sans-serif;background:#222;color:#ddd;border:0;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.mx .bar button[aria-pressed=true]{background:var(--red);color:var(--on)}
+.mx .bar button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.egy{background:#1c1c1c;border-inline-start:5px solid var(--red);border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:15px}
+.egy b{color:#fff}
+.comps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.comp{background:#1a1a1a;border-radius:10px;overflow:hidden}
+.comp h3{font-size:15px;background:#222;padding:9px 14px;color:#fff}
+.m{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #262626;text-decoration:none;color:#eee}
+.m:hover{background:#202020}
+.m .h{text-align:start;font-weight:700}.m .a{text-align:end;font-weight:700}
+.m .c{text-align:center;font:900 17px/1.2 Cairo,sans-serif}
+.m .s{display:block;font:500 12px Tajawal,sans-serif;color:#aaa;margin-top:2px}
+.m .s.live{color:var(--on);background:var(--red);border-radius:4px;padding:0 4px}
+.m .s.done{color:var(--hi)}
+.mx .foot{color:#999;font-size:14px;margin-top:14px}
+.mx .foot a{color:#fff}
+</style>
+<section class="mx" id="matches"><div class="wrap">
+  <h2>مباريات اليوم</h2>
+  <p class="sub" id="mxSub">مواعيد مباريات الأحد 13 ديسمبر بتوقيت القاهرة. اضغط على أي مباراة لمتابعة النتيجة المباشرة على الموقع المصدر.</p>
+  <div class="egy"><b>الدوري المصري:</b> لا توجد مباريات للدوري المصري اليوم. المباراة القادمة: <b>الأهلي × بترول أسيوط</b> — الاثنين 14 ديسمبر، 8:00 مساءً، استاد السلام.</div>
+  <div class="bar" id="mxBar"></div>
+  <div class="comps" id="comps"></div>
+  <p class="foot" id="mxFoot"></p>
+</div></section>
+
+<style>
+.vx{padding:30px 0 34px;border-bottom:1px solid var(--line)}
+.vx h2{font-size:clamp(26px,3vw,34px)}
+.vx .sub{color:var(--mute);font-size:15px;margin:6px 0 14px;max-width:75ch}
+.vbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.vrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.vc{scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border-radius:10px;overflow:hidden;text-decoration:none;border:1px solid var(--line)}
+.vc:hover{border-color:var(--red)}
+.vc:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.vth{aspect-ratio:16/9;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,var(--c1),#07090b 80%)}
+.vth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vth::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%,rgba(0,0,0,.25))}
+.vth .pl,.vth .ch{z-index:1}
+.vc:hover .pl{transform:scale(1.1);background:var(--red)}
+.vc:hover .pl::after{border-left-color:var(--on)}
+.vth .pl{transition:transform .15s;width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;border:2px solid var(--red)}
+.vth .pl::after{content:"";border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--red);margin-inline-start:5px}
+.vth .ch{position:absolute;top:10px;inset-inline-start:10px;font:700 12px Cairo,sans-serif;background:rgba(0,0,0,.6);color:#fff;padding:2px 8px;border-radius:4px}
+.vb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vb h3{font-size:15px;font-weight:700;line-height:1.5}
+.vb .meta{margin-top:auto}
+.vnav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.vnav button{font:700 18px Cairo,sans-serif;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.vmod{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:50;padding:16px}
+.vmod.on{display:grid}
+.vmod .box{width:min(960px,100%)}
+.vmod iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}
+.vmod .x{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:8px;gap:10px}
+.vmod .x button{font:700 15px Cairo,sans-serif;background:var(--red);color:var(--on);border:0;border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer}
+</style>
+<section class="vx" id="videos"><div class="wrap">
+  <h2>فيديوهات</h2>
+  <p class="sub" id="vxSub">أحدث الفيديوهات من قنوات beIN SPORTS ورياضة ثمانية وON Sport وكورة بلس على يوتيوب — نعرض فقط الفيديوهات التي يسمح أصحابها بتضمينها.</p>
+  <div class="vbar chips" id="vbar" role="group" aria-label="القناة"></div>
+  <div class="vrow" id="vrow"></div>
+  <div class="vnav"><button id="vnext" aria-label="التالي">‹</button><button id="vprev" aria-label="السابق">›</button></div>
+</div></section>
+<div class="vmod" id="vmod" role="dialog" aria-modal="true" aria-label="مشغل الفيديو"><div class="box"><div class="x"><span id="vmt"></span><button id="vclose">إغلاق ✕</button></div><iframe id="vif" title="فيديو" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>
+
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:22px 0 8px}
+.tools input{flex:1 1 240px;font:16px Tajawal,sans-serif;padding:11px 14px;min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:700 14px Cairo,sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;min-height:44px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:14px;color:var(--mute);padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;padding-bottom:36px}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:var(--card);border-radius:10px;padding:16px 18px;text-decoration:none;border-top:4px solid transparent;transition:border-color .15s}
+.card:hover{border-top-color:var(--red);box-shadow:0 0 0 1px var(--line)}
+.card h3{font-size:17px;font-weight:700}
+.card .cat{font-size:13px;color:var(--red);font-weight:700}
+.card .go{font-size:13px;color:var(--mute)}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+</style>
+<main class="wrap">
+  <h2 style="font-size:32px;padding-top:28px">كل الأخبار</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="ابحث عن نادٍ أو لاعب… مثل الأهلي، صلاح، برشلونة" aria-label="بحث">
+    <div class="chips" id="srcs" role="group" aria-label="المصدر"></div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<style>
+footer{background:#07090b;border-top:3px solid var(--red);color:#ddd;padding:30px 0 40px;font-size:15px}
+footer h3{color:#fff;font-size:18px;margin-bottom:10px}
+footer ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{color:#fff;text-decoration-color:var(--red)}
+footer p{margin:6px 0;color:#aaa;max-width:70ch}
+</style>
+<footer><div class="wrap">
+  <h3>المصادر</h3>
+  <ul id="srcList"></ul>
+  <p>العناوين مجمّعة من مواقع رياضية عربية، وكل خبر يفتح على موقعه الأصلي. حقوق المحتوى محفوظة لأصحابها.</p>
+  <p id="note"></p>
+</div></footer>
+
+<script type="application/json" id="news">
+{
+"updated": "2026-12-13T14:10",
+"sources": {
+"filgoal": {
+"n": "في الجول",
+"u": "https://www.filgoal.com/"
+},
+"yallakora": {
+"n": "يلا كورة",
+"u": "https://www.yallakora.com/"
+},
+"kooora": {
+"n": "كووورة",
+"u": "https://www.kooora.com/"
+},
+"btolat": {
+"n": "بطولات",
+"u": "https://www.btolat.com/"
+},
+"sky": {
+"n": "سكاي نيوز عربية",
+"u": "https://www.skynewsarabia.com/sport"
+},
+"aljazeera": {
+"n": "الجزيرة رياضة",
+"u": "https://www.aljazeera.net/sport/"
+},
+"alarabiya": {
+"n": "العربية رياضة",
+"u": "https://www.alarabiya.net/sport"
+},
+"bein": {
+"n": "beIN SPORTS عربي",
+"u": "https://www.beinsports.com/ar-mena/"
+},
+"goal": {
+"n": "جول عربي",
+"u": "https://www.goal.com/ar"
+},
+"masrawy": {
+"n": "مصراوي رياضة",
+"u": "https://www.masrawy.com/sports"
+},
+"ahram": {
+"n": "بوابة الأهرام",
+"u": "https://gate.ahram.org.eg/"
+}
+},
+"items": [
+[
+"yallakora",
+"eng",
+"ما وراء احتفال الأصفاد.. صداقة عمرها 12 عامًا تجمع بالمر وروجرز في تشيلسي",
+"https://www.yallakora.com/epl/3033/news/577717/%d9%85%d8%a7-%d9%88%d8%b1%d8%a7%d8%a1-%d8%a7%d8%ad%d8%aa%d9%81%d8%a7%d9%84-%d8%a7%d9%84%d8%a3%d8%b5%d9%81%d8%a7%d8%af-%d8%b5%d8%af%d8%a7%d9%82%d8%a9-%d8%b9%d9%85%d8%b1%d9%87%d8%a7-12-%d8%b9%d8%a7%d9%85-%d8%a7-%d8%aa%d8%ac%d9%85%d8%b9-%d8%a8%d8%a7%d9%84%d9%85%d8%b1-%d9%88%d8%b1%d9%88%d8%ac%d8%b1%d8%b2-%d9%81%d9%8a-%d8%aa%d8%b4%d9%8a%d9%84%d8%b3%d9%8a",
+"2026-12-13T13:41"
+],
+[
+"yallakora",
+"eng",
+"أوديجارد لجماهير آرسنال: تذكروا أننا نتصدر الدوري وننتظر دعمكم",
+"https://www.yallakora.com/epl/3033/news/577716/%d8%a3%d9%88%d8%af%d9%8a%d8%ac%d8%a7%d8%b1%d8%af-%d9%84%d8%ac%d9%85%d8%a7%d9%87%d9%8a%d8%b1-%d8%a2%d8%b1%d8%b3%d9%86%d8%a7%d9%84-%d8%aa%d8%b0%d9%83%d8%b1%d9%88%d8%a7-%d8%a3%d9%86%d9%86%d8%a7-%d9%86%d8%aa%d8%b5%d8%af%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d9%88%d9%86%d9%86%d8%aa%d8%b8%d8%b1-%d8%af%d8%b9%d9%85%d9%83%d9%85",
+"2026-12-13T13:34"
+],
+[
+"yallakora",
+"arab",
+"الوحدات الأردني يكشف.. حقيقة أنباء رحيل عماد النحاس من تدريب الفريق",
+"https://www.yallakora.com/friendly-matches-club/2541/news/577715/%d8%a7%d9%84%d9%88%d8%ad%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%af%d9%86%d9%8a-%d9%8a%d9%83%d8%b4%d9%81-%d8%ad%d9%82%d9%8a%d9%82%d8%a9-%d8%a3%d9%86%d8%a8%d8%a7%d8%a1-%d8%b1%d8%ad%d9%8a%d9%84-%d8%b9%d9%85%d8%a7%d8%af-%d8%a7%d9%84%d9%86%d8%ad%d8%a7%d8%b3-%d9%85%d9%86-%d8%aa%d8%af%d8%b1%d9%8a%d8%a8-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d9%82-",
+"2026-12-13T13:29"
+],
+[
+"yallakora",
+"egy",
+"سجل خالٍ من الهزائم للأحمر.. الأهلي يواجه بترول أسيوط في الدوري بعد غياب 16 عامًا",
+"https://www.yallakora.com/egyptian-league/3031/news/577714/%d8%b3%d8%ac%d9%84-%d8%ae%d8%a7%d9%84-%d9%85%d9%86-%d8%a7%d9%84%d9%87%d8%b2%d8%a7%d8%a6%d9%85-%d9%84%d9%84%d8%a3%d8%ad%d9%85%d8%b1-%d8%a7%d9%84%d8%a3%d9%87%d9%84%d9%8a-%d9%8a%d9%88%d8%a7%d8%ac%d9%87-%d8%a8%d8%aa%d8%b1%d9%88%d9%84-%d8%a3%d8%b3%d9%8a%d9%88%d8%b7-%d9%81%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a8%d8%b9%d8%af-%d8%ba%d9%8a%d8%a7%d8%a8-16-%d8%b9%d8%a7%d9%85%d9%8b%d8%a7",
+"2026-12-13T13:20"
+],
+[
+"yallakora",
+"world",
+"تفوق واضح للكناري.. أين تقع مواجهة فنربخشة أمام طرابزون سبور تاريخيا؟",
+"https://www.yallakora.com/turkish-super-lig/3039/news/577711/%d8%aa%d9%81%d9%88%d9%82-%d9%88%d8%a7%d8%b6%d8%ad-%d9%84%d9%84%d9%83%d9%86%d8%a7%d8%b1%d9%8a-%d8%a3%d9%8a%d9%86-%d8%aa%d9%82%d8%b9-%d9%85%d9%88%d8%a7%d8%ac%d9%87%d8%a9-%d9%81%d9%86%d8%b1%d8%a8%d8%ae%d8%b4%d8%a9-%d8%a3%d9%85%d8%a7%d9%85-%d8%b7%d8%b1%d8%a7%d8%a8%d8%b2%d9%88%d9%86-%d8%b3%d8%a8%d9%88%d8%b1-%d8%aa%d8%a7%d8%b1%d9%8a%d8%ae%d9%8a%d8%a7",
+"2026-12-13T13:00"
+],
+[
+"yallakora",
+"esp",
+"لابورتا: برشلونة حاول التعاقد مع هالاند قبل انتقاله لمانشستر سيتي",
+"https://www.yallakora.com/la-liga/3034/news/577709/%d9%84%d8%a7%d8%a8%d9%88%d8%b1%d8%aa%d8%a7-%d8%a8%d8%b1%d8%b4%d9%84%d9%88%d9%86%d8%a9-%d8%ad%d8%a7%d9%88%d9%84-%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%82%d8%af-%d9%85%d8%b9-%d9%87%d8%a7%d9%84%d8%a7%d9%86%d8%af-%d9%82%d8%a8%d9%84-%d8%a7%d9%86%d8%aa%d9%82%d8%a7%d9%84%d9%87-%d9%84%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d8%b3%d9%8a%d8%aa%d9%8a",
+"2026-12-13T12:26"
+],
+[
+"yallakora",
+"esp",
+"أسرع من جوارديولا وأنشيلوتي.. مورينيو يطارد رقمًا تاريخيًا أمام أوساسونا",
+"https://www.yallakora.com/la-liga/3034/news/577708/%d8%a3%d8%b3%d8%b1%d8%b9-%d9%85%d9%86-%d8%ac%d9%88%d8%a7%d8%b1%d8%af%d9%8a%d9%88%d9%84%d8%a7-%d9%88%d8%a3%d9%86%d8%b4%d9%8a%d9%84%d9%88%d8%aa%d9%8a-%d9%85%d9%88%d8%b1%d9%8a%d9%86%d9%8a%d9%88-%d9%8a%d8%b7%d8%a7%d8%b1%d8%af-%d8%b1%d9%82%d9%85%d8%a7-%d8%aa%d8%a7%d8%b1%d9%8a%d8%ae%d9%8a%d8%a7-%d8%a3%d9%85%d8%a7%d9%85-%d8%a3%d9%88%d8%b3%d8%a7%d8%b3%d9%88%d9%86%d8%a7",
+"2026-12-13T12:22"
+],
+[
+"yallakora",
+"world",
+"بطل جديد لا محالة.. إسبانيا وإيطاليا تبحثان عن اللقب الأول في كأس العالم للناشئين",
+"https://www.yallakora.com/fifa-u-17-world-cup/3071/news/577707/%d8%a8%d8%b7%d9%84-%d8%ac%d8%af%d9%8a%d8%af-%d9%84%d8%a7-%d9%85%d8%ad%d8%a7%d9%84%d8%a9-%d8%a5%d8%b3%d8%a8%d8%a7%d9%86%d9%8a%d8%a7-%d9%88%d8%a5%d9%8a%d8%b7%d8%a7%d9%84%d9%8a%d8%a7-%d8%aa%d8%a8%d8%ad%d8%ab%d8%a7%d9%86-%d8%b9%d9%86-%d8%a7%d9%84%d9%84%d9%82%d8%a8-%d8%a7%d9%84%d8%a3%d9%88%d9%84-%d9%81%d9%8a-%d9%83%d8%a3%d8%b3-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85-%d9%84%d9%84%d9%86%d8%a7%d8%b4%d8%a6%d9%8a%d9%86",
+"2026-12-13T11:46"
+],
+[
+"yallakora",
+"esp",
+"6 أهداف في 5 مباريات.. فيرمين لوبيز يعيش أفضل مواسمه مع برشلونة",
+"https://www.yallakora.com/la-liga/3034/news/577704/6-%d8%a3%d9%87%d8%af%d8%a7%d9%81-%d9%81%d9%8a-5-%d9%85%d8%a8%d8%a7%d8%b1%d9%8a%d8%a7%d8%aa-%d9%81%d9%8a%d8%b1%d9%85%d9%8a%d9%86-%d9%84%d9%88%d8%a8%d9%8a%d8%b2-%d9%8a%d8%b9%d9%8a%d8%b4-%d8%a3%d9%81%d8%b6%d9%84-%d9%85%d9%88%d8%a7%d8%b3%d9%85%d9%87-%d9%85%d8%b9-%d8%a8%d8%b1%d8%b4%d9%84%d9%88%d9%86%d8%a9",
+"2026-12-13T11:15"
+],
+[
+"yallakora",
+"esp",
+"قبل مواجهة ريال مدريد.. نجم أوساسونا القديم الذي تمناه سانتياجو برنابيو",
+"https://www.yallakora.com/la-liga/3034/news/577702/%d9%82%d8%a8%d9%84-%d9%85%d9%88%d8%a7%d8%ac%d9%87%d8%a9-%d8%b1%d9%8a%d8%a7%d9%84-%d9%85%d8%af%d8%b1%d9%8a%d8%af-%d9%86%d8%ac%d9%85-%d8%a3%d9%88%d8%b3%d8%a7%d8%b3%d9%88%d9%86%d8%a7-%d8%a7%d9%84%d9%82%d8%af%d9%8a%d9%85-%d8%a7%d9%84%d8%b0%d9%8a-%d8%aa%d9%85%d9%86%d8%a7%d9%87-%d8%b3%d8%a7%d9%86%d8%aa%d9%8a%d8%a7%d8%ac%d9%88-%d8%a8%d8%b1%d9%86%d8%a7%d8%a8%d9%8a%d9%88",
+"2026-12-13T11:00"
+],
+[
+"yallakora",
+"esp",
+"\"حان وقت الرحيل\".. المقربون من فينيسيوس يدفعونه لإنهاء مشواره مع ريال مدريد",
+"https://www.yallakora.com/la-liga/3034/news/577701/-%d8%ad%d8%a7%d9%86-%d9%88%d9%82%d8%aa-%d8%a7%d9%84%d8%b1%d8%ad%d9%8a%d9%84-%d8%a7%d9%84%d9%85%d9%82%d8%b1%d8%a8%d9%88%d9%86-%d9%85%d9%86-%d9%81%d9%8a%d9%86%d9%8a%d8%b3%d9%8a%d9%88%d8%b3-%d9%8a%d8%af%d9%81%d8%b9%d9%88%d9%86%d9%87-%d9%84%d8%a5%d9%86%d9%87%d8%a7%d8%a1-%d9%85%d8%b4%d9%88%d8%a7%d8%b1%d9%87-%d9%85%d8%b9-%d8%b1%d9%8a%d8%a7%d9%84-%d9%85%d8%af%d8%b1%d9%8a%d8%af",
+"2026-12-13T10:41"
+],
+[
+"yallakora",
+"eng",
+"صباحك أوروبي.. عودة فينيسيوس.. إشادة إيراولا.. ومفاوضات ليفربول ومدافع ميلان",
+"https://www.yallakora.com/epl/3033/news/577697/%d8%b5%d8%a8%d8%a7%d8%ad%d9%83-%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a-%d8%b9%d9%88%d8%af%d8%a9-%d9%81%d9%8a%d9%86%d9%8a%d8%b3%d9%8a%d9%88%d8%b3-%d8%a5%d8%b4%d8%a7%d8%af%d8%a9-%d8%a5%d9%8a%d8%b1%d8%a7%d9%88%d9%84%d8%a7-%d9%88%d9%85%d9%81%d8%a7%d9%88%d8%b6%d8%a7%d8%aa-%d9%84%d9%8a%d9%81%d8%b1%d8%a8%d9%88%d9%84-%d9%88%d9%85%d8%af%d8%a7%d9%81%d8%b9-%d9%85%d9%8a%d9%84%d8%a7%d9%86",
+"2026-12-13T09:37"
+],
+[
+"yallakora",
+"eng",
+"دي زيربي: مرموش لم يفهم بيئة توتنهام.. وأنا المسؤول عما يحدث معه",
+"https://www.yallakora.com/epl/3033/news/577705/%d8%af%d9%8a-%d8%b2%d9%8a%d8%b1%d8%a8%d9%8a-%d9%85%d8%b1%d9%85%d9%88%d8%b4-%d9%84%d9%85-%d9%8a%d9%81%d9%87%d9%85-%d8%a8%d9%8a%d8%a6%d8%a9-%d8%aa%d9%88%d8%aa%d9%86%d9%87%d8%a7%d9%85-%d9%88%d8%a3%d9%86%d8%a7-%d8%a7%d9%84%d9%85%d8%b3%d8%a4%d9%88%d9%84-%d8%b9%d9%85%d8%a7-%d9%8a%d8%ad%d8%af%d8%ab-%d9%85%d8%b9%d9%87",
+"2026-12-13"
+],
+[
+"yallakora",
+"egy",
+"هشام نصر: رحيل زيزو منحنا فرصة لرؤية قطاع الناشئين.. وفتوح مرتبط بالزمالك",
+"https://www.yallakora.com/egyptian-league/3031/news/577703/%d9%87%d8%b4%d8%a7%d9%85-%d9%86%d8%b5%d8%b1-%d8%b1%d8%ad%d9%8a%d9%84-%d8%b2%d9%8a%d8%b2%d9%88-%d9%85%d9%86%d8%ad%d9%86%d8%a7-%d9%81%d8%b1%d8%b5%d8%a9-%d9%84%d8%b1%d8%a4%d9%8a%d8%a9-%d9%82%d8%b7%d8%a7%d8%b9-%d8%a7%d9%84%d9%86%d8%a7%d8%b4%d8%a6%d9%8a%d9%86-%d9%88%d9%81%d8%aa%d9%88%d8%ad-%d9%85%d8%b1%d8%aa%d8%a8%d8%b7-%d8%a8%d8%a7%d9%84%d8%b2%d9%85%d8%a7%d9%84%d9%83",
+"2026-12-13"
+],
+[
+"kooora",
+"esp",
+"لابورتا: هذا المدرب وراء التعاقد مع فليك.. ويامال غير قابل للمساس",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%84%D8%A7%D8%A8%D9%88%D8%B1%D8%AA%D8%A7-%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%A8-%D9%88%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%82%D8%AF-%D9%85%D8%B9-%D9%81%D9%84%D9%8A%D9%83--%D9%88%D9%8A%D8%A7%D9%85%D8%A7%D9%84-%D8%BA%D9%8A%D8%B1-%D9%82%D8%A7%D8%A8%D9%84-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D8%B3/bltc7e3649541c8bbb3",
+"2026-12-13T06:46"
+],
+[
+"kooora",
+"eng",
+"غياب صلاح يكشف عجز ليفربول.. مقارنة \"صفرية\" تظهر الفارق الكارثي بين سلوت وإيراولا",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%BA%D9%8A%D8%A7%D8%A8-%D8%B5%D9%84%D8%A7%D8%AD-%D9%8A%D8%B8%D9%87%D8%B1-%D8%B9%D8%AC%D8%B2-%D9%84%D9%8A%D9%81%D8%B1%D8%A8%D9%88%D9%84--%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9-%D8%B5%D9%81%D8%B1%D9%8A%D8%A9-%D8%AA%D8%B8%D9%87%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D9%82-%D8%A7%D9%84%D9%83%D8%A7%D8%B1%D8%AB%D9%8A-%D8%A8%D9%8A%D9%86-%D8%B3%D9%84%D9%88%D8%AA-%D9%88%D8%A7%D9%95%D9%8A%D8%B1%D8%A7%D9%88%D9%84%D8%A7/bltfdf86c4ada38d1c8",
+"2026-12-13T06:36"
+],
+[
+"kooora",
+"esp",
+"لابورتا يتحدى الجميع: نريد حصد لقب دوري الأبطال بأي ثمن",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%84%D8%A7%D8%A8%D9%88%D8%B1%D8%AA%D8%A7-%D9%8A%D8%AA%D8%AD%D8%AF%D9%89-%D8%A7%D9%84%D8%AC%D9%85%D9%8A%D8%B9-%D9%86%D8%B1%D9%8A%D8%AF-%D8%AD%D8%B5%D8%AF-%D9%84%D9%82%D8%A8-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A7%D9%94%D8%A8%D8%B7%D8%A7%D9%84-%D8%A8%D8%A7%D9%94%D9%8A-%D8%AB%D9%85%D9%86/blt054c7741347fda29",
+"2026-12-13T06:11"
+],
+[
+"kooora",
+"egy",
+"شوبير: جمهور الزمالك يعاقب فريقه.. وقمصان صارح زيزو بتراجع مستواه",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%B4%D9%88%D8%A8%D9%8A%D8%B1-%D8%AC%D9%85%D9%87%D9%88%D8%B1-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83-%D9%8A%D8%B9%D8%A7%D9%82%D8%A8-%D9%81%D8%B1%D9%8A%D9%82%D9%87--%D9%88%D9%82%D9%85%D8%B5%D8%A7%D9%86-%D8%B5%D8%A7%D8%B1%D8%AD-%D8%B2%D9%8A%D8%B2%D9%88-%D8%A8%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%85%D8%B3%D8%AA%D9%88%D8%A7%D9%87/bltfffbed537a79c3b0",
+"2026-12-13T06:00"
+],
+[
+"kooora",
+"eng",
+"آرسنال الباهت تحت التهديد.. وأرتيتا يعيش أسوأ فتراته على الإطلاق",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D8%AE%D8%A7%D8%B5%D8%A9/%D8%A7%D9%94%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D8%A7%D9%84%D8%A8%D8%A7%D9%87%D8%AA-%D9%85%D9%87%D8%AF%D8%AF-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D9%83%D8%B4%D8%A7%D9%81-%D9%88%D8%A7%D9%94%D8%B1%D8%AA%D9%8A%D8%AA%D8%A7-%D9%8A%D8%B9%D9%8A%D8%B4-%D8%A7%D9%94%D8%B3%D9%88%D8%A7%D9%94-%D9%81%D8%AA%D8%B1%D8%A7%D8%AA%D9%87-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%A7%D9%95%D8%B7%D9%84%D8%A7%D9%82/blte06fcb49b1de1f66",
+"2026-12-13T04:40"
+],
+[
+"kooora",
+"world",
+"فيران توريس \"يخطف الأضواء ويثير علامات الاستفهام\"",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%8A%D8%AE%D8%B7%D9%81-%D8%A7%D9%84%D8%A7%D9%94%D8%B6%D9%88%D8%A7%D8%A1-%D9%88%D9%8A%D8%AB%D9%8A%D8%B1-%D8%B9%D9%84%D8%A7%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D9%87%D8%A7%D9%85--%D8%AA%D9%88%D8%B1%D9%8A%D8%B3-%D9%8A%D8%B5%D9%8A%D8%A8-%D8%A7%D9%84%D8%B5%D8%AD%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%AD%D9%8A%D8%B1%D8%A9/blt9c9b100b1bc066e9",
+"2026-12-13T04:24"
+],
+[
+"kooora",
+"world",
+"خطتان.. كيف يستعد طرابزون سبور لغياب صلاح أمام فنربخشة؟",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AE%D8%B7%D8%AA%D8%A7%D9%86--%D9%83%D9%8A%D9%81-%D9%8A%D8%B3%D8%AA%D8%B9%D8%AF-%D8%B7%D8%B1%D8%A7%D8%A8%D8%B2%D9%88%D9%86-%D8%B3%D8%A8%D9%88%D8%B1-%D9%84%D8%BA%D9%8A%D8%A7%D8%A8-%D8%B5%D9%84%D8%A7%D8%AD-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%81%D9%86%D8%B1%D8%A8%D8%AE%D8%B4%D8%A9/bltd8a46ac4972295bd",
+"2026-12-13T03:46"
+],
+[
+"kooora",
+"world",
+"حميديتش عن خلافاته مع فليك: لا أفهم ما حدث حتى الآن!",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AD%D9%85%D9%8A%D8%AF%D9%8A%D8%AA%D8%B4-%D8%B9%D9%86-%D8%AE%D9%84%D8%A7%D9%81%D8%A7%D8%AA%D9%87-%D9%85%D8%B9-%D9%81%D9%84%D9%8A%D9%83-%D9%84%D8%A7-%D8%A7%D9%94%D9%81%D9%87%D9%85-%D9%85%D8%A7-%D8%AD%D8%AF%D8%AB-%D8%AD%D8%AA%D9%89-%D8%A7%D9%84%D8%A7%D9%93%D9%86/blta78e887b90454279",
+"2026-12-13T03:41"
+],
+[
+"kooora",
+"esp",
+"فليك يترقب عودة ثنائي برشلونة.. وكريستنسن يثير أزمة جديدة",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%81%D9%84%D9%8A%D9%83-%D9%8A%D8%AA%D8%B1%D9%82%D8%A8-%D8%B9%D9%88%D8%AF%D8%A9-%D8%AB%D9%86%D8%A7%D9%8A%D9%94%D9%8A-%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9--%D9%88%D9%83%D8%B1%D9%8A%D8%B3%D8%AA%D9%86%D8%B3%D9%86-%D9%8A%D8%AB%D9%8A%D8%B1-%D8%A7%D9%94%D8%B2%D9%85%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/blt739735363af01bbf",
+"2026-12-13T03:38"
+],
+[
+"kooora",
+"eng",
+"\"لن أجلس هنا وأبكي\".. نجم السيتي عن التحكيم بعد التعادل مع تشيلسي",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%84%D9%86-%D8%A7%D9%94%D8%AC%D9%84%D8%B3-%D9%87%D9%86%D8%A7-%D9%88%D8%A7%D9%94%D8%A8%D9%83%D9%8A--%D9%86%D8%AC%D9%85-%D8%A7%D9%84%D8%B3%D9%8A%D8%AA%D9%8A-%D8%B9%D9%86-%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%8A%D9%85-%D9%8A%D8%A8%D8%AF%D9%88-%D8%A7%D9%94%D9%86%D9%86%D8%A7-%D8%A7%D9%84%D8%B7%D8%B1%D9%81-%D8%A7%D9%84%D9%85%D8%AA%D8%B6%D8%B1%D8%B1-%D8%AF%D8%A7%D9%8A%D9%94%D9%85%D9%8B%D8%A7/bltabce00d270bb8b68",
+"2026-12-13T03:14"
+],
+[
+"kooora",
+"esp",
+"موقف فينيسيوس؟ التشكيل المتوقع لريال مدريد أمام أوساسونا",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%85%D9%88%D9%82%D9%81-%D9%81%D9%8A%D9%86%D9%8A%D8%B3%D9%8A%D9%88%D8%B3-%D8%A7%D9%84%D8%AA%D8%B4%D9%83%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%82%D8%B9-%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D8%A7%D9%94%D9%88%D8%B3%D8%A7%D8%B3%D9%88%D9%86%D8%A7/blt2f34dc8d5cc16876",
+"2026-12-13T02:56"
+],
+[
+"kooora",
+"esp",
+"الصالة والفيديو.. سر خفي وراء انفجار ديوماندي مع ريال مدريد",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88--%D8%B3%D8%B1-%D8%AE%D9%81%D9%8A-%D9%88%D8%B1%D8%A7%D8%A1-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1-%D8%AF%D9%8A%D9%88%D9%85%D8%A7%D9%86%D8%AF%D9%8A-%D9%85%D8%B9-%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF/blt1b7b5a419c401165",
+"2026-12-13T02:49"
+],
+[
+"kooora",
+"sau",
+"على أنقاض الشباب.. النصر يحطم تاريخه في دوري روشن",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%B9%D9%84%D9%89-%D8%A7%D9%94%D9%86%D9%82%D8%A7%D8%B6-%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8--%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D9%8A%D8%AD%D8%B7%D9%85-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%87-%D9%81%D9%8A-%D8%AF%D9%88%D8%B1%D9%8A-%D8%B1%D9%88%D8%B4%D9%86/blte4dd10d4a75355f8",
+"2026-12-12T18:40"
+],
+[
+"kooora",
+"sau",
+"رئيس الشباب يفتح النار على حكم النصر: ارتكب مجزرة تحكيمية.. ولن يقود مبارياتنا مجددًا",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%B1%D9%8A%D9%94%D9%8A%D8%B3-%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-%D9%8A%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D9%86%D8%A7%D8%B1-%D8%B9%D9%84%D9%89-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D8%A7%D8%B1%D8%AA%D9%83%D8%A8-%D9%85%D8%AC%D8%B2%D8%B1%D8%A9-%D8%AA%D8%AD%D9%83%D9%8A%D9%85%D9%8A%D8%A9--%D9%88%D9%84%D9%86-%D9%8A%D9%82%D9%88%D8%AF-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA%D9%86%D8%A7-%D9%85%D8%AC%D8%AF%D8%AF%D9%8B%D8%A7/blt18de9295600d90d1",
+"2026-12-12T18:17"
+],
+[
+"kooora",
+"sau",
+"هل يقصد رونالدو؟.. رسالة غامضة من البليهي بعد خسارة ديربي النصر",
+"https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%87%D9%84-%D9%8A%D9%82%D8%B5%D8%AF-%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88--%D8%B1%D8%B3%D8%A7%D9%84%D8%A9-%D8%BA%D8%A7%D9%85%D8%B6%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%A8%D9%84%D9%8A%D9%87%D9%8A-%D8%A8%D8%B9%D8%AF-%D8%AE%D8%B3%D8%A7%D8%B1%D8%A9-%D8%AF%D9%8A%D8%B1%D8%A8%D9%8A-%D8%A7%D9%84%D9%86%D8%B5%D8%B1/blt6774b8b6dd96f08b",
+"2026-12-12T18:01"
+],
+[
+"filgoal",
+"egy",
+"المندوه: سنتواصل مع رابطة الأندية بشأن قرار منع الجماهير.. وأعترف أن القضايا الدولية زادت في وجودنا",
+"https://www.filgoal.com/articles/543989/",
+"2026-12-13T03:00"
+],
+[
+"filgoal",
+"egy",
+"هشام نصر: اتحاد الكرة يضعنا في حرج بسبب أمين عمر.. وهل يدير وفا مباريات لـ الأهلي",
+"https://www.filgoal.com/articles/543988/",
+"2026-12-13"
+],
+[
+"filgoal",
+"egy",
+"المندوه: استبعاد أمين عمر من مباريات الزمالك هو الحل.. ولهذا السبب لم نعترض على تعيينه",
+"https://www.filgoal.com/articles/543987/",
+"2026-12-13"
+],
+[
+"filgoal",
+"egy",
+"هشام نصر: هذا كان قصد لبيب بتقييم 4 من 10.. ولا نخطئ في ظل امتلاكنا المليارات",
+"https://www.filgoal.com/articles/543985/",
+"2026-12-13"
+],
+[
+"filgoal",
+"egy",
+"عبد الناصر محمد: ما يحدث تجاه جماهير الزمالك هو الفُجر بعينه.. وتم \"حشر\" مباراة الكأس دون داع",
+"https://www.filgoal.com/articles/543984/",
+"2026-12-13"
+],
+[
+"filgoal",
+"egy",
+"ماريكسا: ماذا يمكننا أن نفعل أكثر من ذلك للفوز؟.. وقرارات \"VAR\" صحيحة",
+"https://www.filgoal.com/articles/543983/",
+"2026-12-13"
+],
+[
+"filgoal",
+"esp",
+"ألونسو: التعادل نتيجة عادلة مع مانشستر سيتي.. ونعمل على الركلات الثابتة",
+"https://www.filgoal.com/articles/543982/",
+"2026-12-12T23:00"
+],
+[
+"filgoal",
+"afr",
+"أول إفريقي في نهائي إنتركونتيننتال.. صنداونز يقصي بالميراس ويضرب موعدا مع سان جيرمان",
+"https://www.filgoal.com/articles/543978/",
+"2026-12-12T23:00"
+],
+[
+"filgoal",
+"world",
+"وسط أجواء احتفالية بتياجو سيلفا.. سان جيرمان يفوز بدربي المدينة بثنائية أمام باريس",
+"https://www.filgoal.com/articles/543976/",
+"2026-12-12T22:00"
+],
+[
+"filgoal",
+"eng",
+"هدية لـ أرسنال.. مانشستر سيتي وتشيلسي يرفضان الهزيمة في قمة الـ 6 أهداف",
+"https://www.filgoal.com/articles/543975/",
+"2026-12-12T22:00"
+],
+[
+"filgoal",
+"esp",
+"برشلونة يمطر شباك مالاجا بسداسية ويبتعد في الصدارة",
+"https://www.filgoal.com/articles/543974/",
+"2026-12-12T22:00"
+],
+[
+"filgoal",
+"other",
+"كرة سلة - 650 مشجع لكل فريق في نهائي كأس السوبر",
+"https://www.filgoal.com/articles/543973/",
+"2026-12-12T22:00"
+],
+[
+"filgoal",
+"sau",
+"رونالدو يسجل الـ 989.. النصر يقلب تأخره أمام الشباب ويتقاسم الصدارة مع الهلال",
+"https://www.filgoal.com/articles/543971/",
+"2026-12-12T21:00"
+],
+[
+"filgoal",
+"esp",
+"بصناعة الهدف الأول.. رافينيا يتخطى يامال ويصبح الأكثر مساهمة بالأهداف",
+"https://www.filgoal.com/articles/543969/",
+"2026-12-12T21:00"
+],
+[
+"filgoal",
+"eng",
+"انتهت في الدوري الإنجليزي - مانشستر سيتي (3)-(3) تشيلسي.. نقطة لكل فريق",
+"https://www.filgoal.com/articles/543967/",
+"2026-12-12T20:00"
+],
+[
+"btolat",
+"egy",
+"لغز الصفقة الأجنبية الجديدة في الأهلي.. قمصان يُحدد طلباته قبل الميركاتو الشتوي",
+"https://www.btolat.com/news/417850",
+"2026-12-13"
+],
+[
+"btolat",
+"egy",
+"الأهلي يتخذ قرارًا جديدًا بشأن منصب المدير الرياضي",
+"https://www.btolat.com/news/417848",
+"2026-12-13"
+],
+[
+"btolat",
+"world",
+"شبكة فرنسية تحلل مستوى محمد عبد المنعم أمام لانس: مر بيوم سيئ",
+"https://www.btolat.com/news/417849",
+"2026-12-13"
+],
+[
+"btolat",
+"egy",
+"معتمد جمال يوجه رسالة مؤثرة لجماهير الزمالك بعد إعلان مقاطعة مباراة سموحة",
+"https://www.btolat.com/news/417847",
+"2026-12-13"
+],
+[
+"btolat",
+"eng",
+"دي زيربي: ما يحدث مع عمر مرموش مسؤوليتي.. وأخبرته بشيء هام",
+"https://www.btolat.com/news/417846",
+"2026-12-13"
+],
+[
+"btolat",
+"esp",
+"مواعيد مباريات اليوم الأحد 13-12-2026 والقنوات الناقلة.. ريال مدريد ضد أوساسونا وطرابزون سبور يواجه فناربخشة",
+"https://www.btolat.com/news/417845",
+"2026-12-13"
+],
+[
+"btolat",
+"eng",
+"من غيره؟.. هالاند يسطر تاريخًا جديدًا في الدوري الإنجليزي بعد هدفه أمام تشيلسي",
+"https://www.btolat.com/news/417844",
+"2026-12-13"
+],
+[
+"btolat",
+"esp",
+"\"زلزال في البرنابيو\".. مقربون من لاعب ريال مدريد ينصحوه بالرحيل فورًا",
+"https://www.btolat.com/news/417843",
+"2026-12-13"
+],
+[
+"btolat",
+"esp",
+"تشكيل ريال مدريد المتوقع أمام أوساسونا اليوم في الدوري الإسباني",
+"https://www.btolat.com/news/417842",
+"2026-12-13"
+],
+[
+"btolat",
+"esp",
+"من ناشئي الأهلي إلى أبواب الليجا.. 5 تحديات تواجه بلال عطية في رحلته المرتقبة مع راسينج سانتاندير",
+"https://www.btolat.com/news/417840",
+"2026-12-13"
+],
+[
+"btolat",
+"world",
+"تشكيل طرابزون سبور المتوقع أمام فنربخشة اليوم في الدوري التركي",
+"https://www.btolat.com/news/417839",
+"2026-12-13"
+],
+[
+"btolat",
+"egy",
+"هشام نصر: الأهلي لم يؤسس شركة بالمعنى الحرفي.. وما سنفعله سيكون فريدًا",
+"https://www.btolat.com/news/417837",
+"2026-12-13"
+],
+[
+"btolat",
+"world",
+"كوابيس قبل مباراة فنربخشة.. نجم تركي سابق يصدم جمهور طرابزون سبور بشأن محمد صلاح",
+"https://www.btolat.com/news/417836",
+"2026-12-13"
+],
+[
+"sky",
+"eng",
+"سيتي وليفربول يتعثران بتعادلين أمام تشيلسي وليدز",
+"https://www.skynewsarabia.com/sport/1910850-%D8%B3%D9%8A%D8%AA%D9%8A-%D9%88%D9%84%D9%8A%D9%81%D8%B1%D8%A8%D9%88%D9%84-%D9%8A%D8%AA%D8%B9%D8%AB%D8%B1%D8%A7%D9%86-%D8%A8%D8%AA%D8%B9%D8%A7%D8%AF%D9%84%D9%8A%D9%86-%D8%A3%D9%85%D8%A7%D9%85-%D8%AA%D8%B4%D9%8A%D9%84%D8%B3%D9%8A-%D9%88%D9%84%D9%8A%D8%AF%D8%B2",
+"2026-12-12"
+],
+[
+"sky",
+"esp",
+"سداسية برشلونة في شباك ملقة توسع الفارق مع ريال مدريد",
+"https://www.skynewsarabia.com/sport/1910845-%D8%B3%D8%AF%D8%A7%D8%B3%D9%8A%D8%A9-%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9-%D8%B4%D8%A8%D8%A7%D9%83-%D9%85%D9%84%D9%82%D8%A9-%D8%AA%D9%88%D8%B3%D8%B9-%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D9%82-%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF",
+"2026-12-12"
+],
+[
+"sky",
+"world",
+"طرابزون سبور يكشف تفاصيل إصابة محمد صلاح",
+"https://www.skynewsarabia.com/sport/1910658-%D8%B7%D8%B1%D8%A7%D8%A8%D8%B2%D9%88%D9%86-%D8%B3%D8%A8%D9%88%D8%B1-%D9%8A%D9%83%D8%B4%D9%81-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D9%85%D8%AD%D9%85%D8%AF-%D8%B5%D9%84%D8%A7%D8%AD",
+"2026-12-11"
+],
+[
+"sky",
+"world",
+"تقرير: فيفا يعلّق منح جائزة السلام ويؤجل حسم مستقبلها",
+"https://www.skynewsarabia.com/sport/1910343-%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D9%81%D9%8A%D9%81%D8%A7-%D9%8A%D8%B9%D9%84%D9%82-%D9%85%D9%86%D8%AD-%D8%AC%D8%A7%D8%A6%D8%B2%D8%A9-%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85-%D9%88%D9%8A%D8%A4%D8%AC%D9%84-%D8%AD%D8%B3%D9%85-%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84%D9%87%D8%A7",
+"2026-12-10"
+],
+[
+"sky",
+"egy",
+"هدف شيكو بانزا.. أين موقعه بين الأسرع بتاريخ الدوري المصري؟",
+"https://www.skynewsarabia.com/sport/1910187-%D9%87%D8%AF%D9%81-%D8%B4%D9%8A%D9%83%D9%88-%D8%A8%D8%A7%D9%86%D8%B2%D8%A7-%D9%85%D9%88%D9%82%D8%B9%D9%87-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D8%B9-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A",
+"2026-12-10"
+],
+[
+"sky",
+"egy",
+"الأهلي المصري يصعّد ضد كريم شحاتة بشكوى رسمية",
+"https://www.skynewsarabia.com/sport/1910160-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%8A%D8%B5%D8%B9%D8%AF-%D8%B6%D8%AF-%D9%83%D8%B1%D9%8A%D9%85-%D8%B4%D8%AD%D8%A7%D8%AA%D8%A9-%D8%A8%D8%B4%D9%83%D9%88%D9%89-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9",
+"2026-12-09"
+],
+[
+"aljazeera",
+"eng",
+"بين تألق صلاح ودياز وعقم أنفيلد.. هل يدفع ليفربول ثمن التفريط في هدافيه؟",
+"https://www.aljazeera.net/sport/2026/12/13/%d9%84%d9%8a%d9%81%d8%b1%d8%a8%d9%88%d9%84-%d9%8a%d8%b9%d8%a7%d9%86%d9%8a-%d8%a8%d8%b9%d8%af-%d9%85%d8%ad%d9%85%d8%af-%d8%b5%d9%84%d8%a7%d8%ad-%d9%88%d9%84%d9%88%d9%8a%d8%b3-%d8%af%d9%8a%d8%a7%d8%b2",
+"2026-12-13"
+],
+[
+"aljazeera",
+"sau",
+"فيديو- \"انظر في عيني\".. لقطة رونالدو وعلي البليهي تشعل ديربي النصر والشباب",
+"https://www.aljazeera.net/sport/2026/12/12/%d8%b1%d9%88%d9%86%d8%a7%d9%84%d8%af%d9%88-%d8%a7%d9%84%d8%a8%d9%84%d9%8a%d9%87%d9%8a-%d8%a7%d9%84%d9%86%d8%b5%d8%b1-%d8%a7%d9%84%d8%b4%d8%a8%d8%a7%d8%a8-%d8%b1%d9%88%d8%b4%d9%86",
+"2026-12-12"
+],
+[
+"aljazeera",
+"world",
+"بعد اعتزال هوغو لوريس.. أين ذهب أبطال فرنسا المتوجون بمونديال 2018؟",
+"https://www.aljazeera.net/sport/2026/12/13/%d9%84%d9%88%d8%b1%d9%8a%d8%b3-%d9%85%d8%a8%d8%a7%d8%a8%d9%8a-%d8%a8%d9%88%d8%ba%d8%a8%d8%a7-%d9%83%d8%a7%d9%86%d8%aa%d9%8a-%d9%85%d9%86%d8%aa%d8%ae%d8%a8-%d9%81%d8%b1%d9%86%d8%b3%d8%a7",
+"2026-12-13T01:00"
+],
+[
+"aljazeera",
+"arab",
+"سايس يكشف سر قوة الركراكي ويؤكد قدرته على النجاح مع رين الفرنسي",
+"https://www.aljazeera.net/sport/2026/12/13/%d8%b3%d8%a7%d9%8a%d8%b3-%d9%8a%d9%83%d8%b4%d9%81-%d8%b3%d8%b1-%d9%86%d8%ac%d8%a7%d8%ad-%d8%a7%d9%84%d8%b1%d9%83%d8%b1%d8%a7%d9%83%d9%8a-%d8%b1%d9%8a%d9%86",
+"2026-12-13T01:00"
+],
+[
+"aljazeera",
+"world",
+"شاهد.. باريس سان جيرمان يحسم ديربي العاصمة ويعزز صدارته للدوري الفرنسي",
+"https://www.aljazeera.net/sport/2026/12/13/%d8%b4%d8%a7%d9%87%d8%af-%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3-%d8%b3%d8%a7%d9%86-%d8%ac%d9%8a%d8%b1%d9%85%d8%a7%d9%86-%d8%ad%d9%83%d9%8a%d9%85%d9%8a-%d9%81%d8%b1%d9%86%d8%b3%d8%a7",
+"2026-12-13T00:00"
+],
+[
+"aljazeera",
+"eng",
+"تعثر مانشستر سيتي وليفربول يهدي أرسنال فرصة الابتعاد بصدارة الدوري الإنجليزي (فيديو)",
+"https://www.aljazeera.net/sport/2026/12/13/%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d8%b3%d9%8a%d8%aa%d9%8a-%d9%84%d9%8a%d9%81%d8%b1%d8%a8%d9%88%d9%84-%d8%a3%d8%b1%d8%b3%d9%86%d8%a7%d9%84-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a",
+"2026-12-13T00:00"
+],
+[
+"aljazeera",
+"afr",
+"مقصية التونسي بن حمودة تخطف الأنظار في رباعية شباب بلوزداد بكأس الكونفدرالية (فيديو)",
+"https://www.aljazeera.net/sport/2026/12/13/%d9%85%d9%82%d8%b5%d9%8a%d8%a9-%d8%a7%d9%84%d8%aa%d9%88%d9%86%d8%b3%d9%8a-%d8%a8%d9%86-%d8%ad%d9%85%d9%88%d8%af%d8%a9-%d8%aa%d8%ae%d8%b7%d9%81-%d8%a7%d9%84%d8%a3%d9%86%d8%b8%d8%a7%d8%b1-%d9%81%d9%8a",
+"2026-12-13T00:00"
+],
+[
+"aljazeera",
+"afr",
+"شاهد صن داونز يهزم بالميراس ويواجه باريس سان جيرمان في نهائي كأس القارات في قطر",
+"https://www.aljazeera.net/sport/2026/12/12/%d8%b4%d8%a7%d9%87%d8%af-%d8%b5%d9%86-%d8%af%d8%a7%d9%88%d9%86%d8%b2-%d9%8a%d9%87%d8%b2%d9%85-%d8%a8%d8%a7%d9%84%d9%85%d9%8a%d8%b1%d8%a7%d8%b3-%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3",
+"2026-12-12T23:00"
+],
+[
+"aljazeera",
+"arab",
+"فوزي لقجع رئيسا للاتحاد المغربي لكرة القدم لولاية رابعة حتى مونديال 2030",
+"https://www.aljazeera.net/sport/2026/12/12/%d9%81%d9%88%d8%b2%d9%8a-%d9%84%d9%82%d8%ac%d8%b9-%d8%b1%d8%a6%d9%8a%d8%b3%d8%a7-%d9%84%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8%d9%8a-%d9%84%d9%83%d8%b1%d8%a9",
+"2026-12-12T22:00"
+],
+[
+"alarabiya",
+"other",
+"جوشوا يهزم فيوري بالنقاط في \"معركة بريطانيا\" للملاكمة",
+"https://www.alarabiya.net/sport/2026/12/12/جوشوا-يهزم-فيوري-بالنقاط-في-معركة-بريطانيا-للملاكمة",
+"2026-12-12"
+],
+[
+"alarabiya",
+"other",
+"بعد إيقافه بسبب الكوكايين.. كيريوس يعود إلى ملاعب التنس",
+"https://www.alarabiya.net/sport/2026/12/12/بعد-ايقافه-بسبب-الكوكايين-كيريوس-يعود-الى-ملاعب-التنس",
+"2026-12-12"
+],
+[
+"alarabiya",
+"sau",
+"حارس الاتحاد يستغرب من كثرة ركلات جزاء الأهلي",
+"https://www.alarabiya.net/sport/2026/12/12/حارس-الاتحاد-يستغرب-من-كثرة-ركلات-جزاء-الاهلي",
+"2026-12-12"
+],
+[
+"alarabiya",
+"sau",
+"عصام عبد الفتاح: قرار التسلل ضد الأهلي لا يليق بالدوري السعودي",
+"https://www.alarabiya.net/sport/2026/12/12/عصام-عبد-الفتاح-قرار-التسلل-ضد-الاهلي-لا-يليق-بالدوري-السعودي",
+"2026-12-12"
+],
+[
+"alarabiya",
+"egy",
+"غوميز: حذّرت الزمالك من زيزو.. وسأدرس عرض الأهلي",
+"https://www.alarabiya.net/sport/2026/12/11/غوميز-حذ-رت-الزمالك-من-زيزو-وسادرس-عرض-الاهلي",
+"2026-12-11"
+],
+[
+"alarabiya",
+"sau",
+"الاتحاد يتعادل مع الأهلي في ديربي جدة",
+"https://www.alarabiya.net/sport/2026/12/11/الاتحاد-يتعادل-مع-الاهلي-في-ديربي-جدة",
+"2026-12-11"
+],
+[
+"bein",
+"esp",
+"فياريال يحقق فوزاً ثميناً أمام رايو فايكانو",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/la-liga/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%85%D9%84%D8%AE%D8%B5-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%81%D9%8A%D8%A7%D8%B1%D9%8A%D8%A7%D9%84-%D9%88%D8%B1%D8%A7%D9%8A%D9%88-%D9%81%D8%A7%D9%84%D9%8A%D9%83%D8%A7%D9%86%D9%88-2026-12-12",
+"2026-12-12T19:49"
+],
+[
+"bein",
+"eng",
+"ليفربول يسقط في فخ التعادل أمام ضيفه ليدز يونايتد",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A-%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%A7%D8%B2/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%84%D9%8A%D9%81%D8%B1%D8%A8%D9%88%D9%84-%D9%8A%D8%B3%D9%82%D8%B7-%D9%81%D9%8A-%D9%81%D8%AE-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D8%AF%D9%84-%D8%A3%D9%85%D8%A7%D9%85-%D8%B6%D9%8A%D9%81%D9%87-%D9%84%D9%8A%D8%AF%D8%B2-%D9%8A%D9%88%D9%86%D8%A7%D9%8A%D8%AA%D8%AF-2026-12-12",
+"2026-12-12T19:13"
+],
+[
+"bein",
+"eng",
+"برينتفورد المتألق يحقق فوزاً ثميناً على مستضيفه فولهام",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A-%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%A7%D8%B2/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%85%D9%84%D8%AE%D8%B5-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%81%D9%88%D9%84%D9%87%D8%A7%D9%85-%D9%88%D8%A8%D8%B1%D9%8A%D9%86%D8%AA%D9%81%D9%88%D8%B1%D8%AF-2026-12-12",
+"2026-12-12T19:08"
+],
+[
+"bein",
+"eng",
+"نيوكاسل ينتصر بثلاثية على مستضيفه إيبسويتش تاون",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A-%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%A7%D8%B2/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%85%D9%84%D8%AE%D8%B5-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%A5%D8%A8%D8%B3%D9%88%D9%8A%D8%AA%D8%B4-%D8%AA%D8%A7%D9%88%D9%86-%D9%88%D9%86%D9%8A%D9%88%D9%83%D8%A7%D8%B3%D9%84-%D9%8A%D9%88%D9%86%D8%A7%D9%8A%D8%AA%D8%AF-2026-12-12",
+"2026-12-12T19:00"
+],
+[
+"bein",
+"esp",
+"تعادل مثير بين ليفانتي وألافيس",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/la-liga/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%85%D9%84%D8%AE%D8%B5-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%84%D9%8A%D9%81%D8%A7%D9%86%D8%AA%D9%8A-%D9%88%D8%A3%D9%84%D8%A7%D9%81%D9%8A%D8%B3-2026-12-12",
+"2026-12-12T17:12"
+],
+[
+"bein",
+"other",
+"سلتيكس يتوّج بكأس دوري كرة السلة للمحترفين NBA",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D8%B3%D9%84%D8%A9/nba/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D8%B3%D9%84%D8%AA%D9%8A%D9%83%D8%B3-%D9%8A%D8%AA%D9%88-%D8%AC-%D8%A8%D9%83%D8%A3%D8%B3-%D8%AF%D9%88%D8%B1%D9%8A-%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D8%B3%D9%84%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A-%D9%84%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86-2026-12-12",
+"2026-12-12"
+],
+[
+"goal",
+"sau",
+"الشباب يقاضي النصر بعد الديربي بتهمة \"الإهانة\".. وإعلاميون: من عجزه يبحث عن الإثارة!",
+"https://www.goal.com/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D8%A7%D9%84%D8%AF%D9%8A%D8%B1%D8%A8%D9%8A-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%83-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88/blte515e9a35d0c707a",
+"2026-12-13"
+],
+[
+"goal",
+"sau",
+"4x1.. كاراسكو يهاجم حكم لقاء النصر والشباب",
+"https://www.goal.com/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/4x1--%D9%83%D8%A7%D8%B1%D8%A7%D8%B3%D9%83%D9%88-%D9%8A%D9%87%D8%A7%D8%AC%D9%85-%D8%AD%D9%83%D9%85-%D9%84%D9%82%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D9%88%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8/bltc8a055d49b9db932",
+"2026-12-13"
+],
+[
+"goal",
+"world",
+"سيناريوهان طواريء.. غياب صلاح المحتمل أمام فنربخشه يثير القلق في طرابزون",
+"https://www.goal.com/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%BA%D9%8A%D8%A7%D8%A8-%D8%B5%D9%84%D8%A7%D8%AD-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%85%D9%84-%D9%8A%D9%82%D9%84%D9%82-%D8%B7%D8%B1%D8%A7%D8%A8%D8%B2%D9%88%D9%86-%D8%B3%D8%A8%D9%88%D8%B1-%D8%B1%D8%A7%D9%8A%D8%B3-%D9%8A%D8%AC%D9%87%D8%B2-%D8%AE%D8%B7%D8%AA%D9%8A%D9%86-%D9%84%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D9%81%D9%86%D8%B1%D8%A8%D8%AE%D8%B4%D8%A9/bltd8a46ac4972295bd",
+"2026-12-13"
+],
+[
+"goal",
+"esp",
+"رغم دوره المؤثر في ريال مدريد.. مورينيو يقود أردا جولر لتصدر قائمة سلبية بالليجا",
+"https://www.goal.com/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-%D9%85%D9%88%D8%B1%D9%8A%D9%86%D9%8A%D9%88-%D8%A7%D9%94%D8%B1%D8%AF%D8%A7-%D8%AC%D9%88%D9%84%D8%B1-%D8%A7%D9%84%D9%84%D9%8A%D8%AC%D8%A7-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A/blt7526748f0185c75a",
+"2026-12-13"
+],
+[
+"goal",
+"esp",
+"\"مكالمة استمرت قليلًا\".. لابورتا يكشف كواليس فشل برشلونة في ضم هالاند ولاوتارو",
+"https://www.goal.com/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%84%D8%A7%D8%A8%D9%88%D8%B1%D8%AA%D8%A7-%D9%8A%D9%83%D8%B4%D9%81-%D9%83%D9%88%D8%A7%D9%84%D9%8A%D8%B3-%D9%81%D8%B4%D9%84-%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9-%D9%81%D9%8A-%D8%B6%D9%85-%D9%87%D8%A7%D9%84%D8%A7%D9%86%D8%AF-%D9%88%D9%84%D8%A7%D9%88%D8%AA%D8%A7%D8%B1%D9%88/blt016697c8eaf20998",
+"2026-12-13"
+],
+[
+"goal",
+"world",
+"جدول مباريات اليوم الأحد 13 ديسمبر 2026.. القنوات الناقلة والمعلقين",
+"https://www.goal.com/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D9%94%D8%AD%D8%AF-13-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt49747d0ab00e4676",
+"2026-12-13"
+],
+[
+"masrawy",
+"egy",
+"\"أمين عمر رقم 1 في مصر\".. أول تعليق من لجنة المسابقات على بيان الزمالك",
+"https://www.masrawy.com/sports/sports_news/details/2026/12/13/3093217/-%D8%A3%D9%85%D9%8A%D9%86-%D8%B9%D9%85%D8%B1-%D8%B1%D9%82%D9%85-1-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A3%D9%88%D9%84-%D8%AA%D8%B9%D9%84%D9%8A%D9%82-%D9%85%D9%86-%D9%84%D8%AC%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A7%D8%AA-%D8%B9%D9%84%D9%89-%D8%A8%D9%8A%D8%A7%D9%86-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83",
+"2026-12-13"
+],
+[
+"masrawy",
+"egy",
+"لماذا عوقبت جماهير الزمالك وجمهور الأهلي لا؟.. رئيس لجنة المسابقات يكشف",
+"https://www.masrawy.com/sports/sports_news/details/2026/12/13/3093190/%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D8%B9%D9%88%D9%82%D8%A8%D8%AA-%D8%AC%D9%85%D8%A7%D9%87%D9%8A%D8%B1-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83-%D9%88%D8%AC%D9%85%D9%87%D9%88%D8%B1-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D9%84%D8%A7-%D8%B1%D8%A6%D9%8A%D8%B3-%D9%84%D8%AC%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A7%D8%AA-%D9%8A%D9%83%D8%B4%D9%81",
+"2026-12-13"
+],
+[
+"masrawy",
+"egy",
+"حسن شحاتة ينهار باكيا على الهواء بسبب محمود الخطيب (فيديو)",
+"https://www.masrawy.com/sports/sports_news/details/2026/12/13/3093232/%D8%AD%D8%B3%D9%86-%D8%B4%D8%AD%D8%A7%D8%AA%D8%A9-%D9%8A%D9%86%D9%87%D8%A7%D8%B1-%D8%A8%D8%A7%D9%83%D9%8A%D8%A7-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%87%D9%88%D8%A7%D8%A1-%D8%A8%D8%B3%D8%A8%D8%A8-%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%A7%D9%84%D8%AE%D8%B7%D9%8A%D8%A8-%D9%81%D9%8A%D8%AF%D9%8A%D9%88",
+"2026-12-13"
+],
+[
+"masrawy",
+"egy",
+"شوبير يوجه نصيحة لإمام عاشور.. \"راجع نفسك في حياتك برة الملعب\"",
+"https://www.masrawy.com/sports/sports_news/details/2026/12/13/3093238/%D8%B4%D9%88%D8%A8%D9%8A%D8%B1-%D9%8A%D9%88%D8%AC%D9%87-%D9%86%D8%B5%D9%8A%D8%AD%D8%A9-%D9%84%D8%A5%D9%85%D8%A7%D9%85-%D8%B9%D8%A7%D8%B4%D9%88%D8%B1-%D8%B1%D8%A7%D8%AC%D8%B9-%D9%86%D9%81%D8%B3%D9%83-%D9%81%D9%8A-%D8%AD%D9%8A%D8%A7%D8%AA%D9%83-%D8%A8%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D8%B9%D8%A8",
+"2026-12-13"
+],
+[
+"masrawy",
+"egy",
+"شوبير يفتح النار على مدير الكرة بالزمالك: \"مش شغلك ولازم تعرف حدودك\"",
+"https://www.masrawy.com/sports/sports_news/details/2026/12/13/3093199/%D8%B4%D9%88%D8%A8%D9%8A%D8%B1-%D9%8A%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D9%86%D8%A7%D8%B1-%D8%B9%D9%84%D9%89-%D9%85%D8%AF%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D8%B1%D8%A9-%D8%A8%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83-%D9%85%D8%B4-%D8%B4%D8%BA%D9%84%D9%83-%D9%88%D9%84%D8%A7%D8%B2%D9%85-%D8%AA%D8%B9%D8%B1%D9%81-%D8%AD%D8%AF%D9%88%D8%AF%D9%83",
+"2026-12-13"
+],
+[
+"masrawy",
+"egy",
+"إطلالة شتوية.. إمام عاشور ينشر صورة جديدة برفقة عائلته",
+"https://www.masrawy.com/sports/sports_news/details/2026/12/13/3093289/%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9-%D8%B4%D8%AA%D9%88%D9%8A%D8%A9-%D8%A5%D9%85%D8%A7%D9%85-%D8%B9%D8%A7%D8%B4%D9%88%D8%B1-%D9%8A%D9%86%D8%B4%D8%B1-%D8%B5%D9%88%D8%B1%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%A8%D8%B1%D9%81%D9%82%D8%A9-%D8%B9%D8%A7%D8%A6%D9%84%D8%AA%D9%87",
+"2026-12-13"
+],
+[
+"masrawy",
+"world",
+"ماذا يفعل مدرب طرابزون في حال غياب محمد صلاح عن الديربي؟",
+"https://www.masrawy.com/sports/sports-arab-international/details/2026/12/13/3093282/%D9%85%D8%A7%D8%B0%D8%A7-%D9%8A%D9%81%D8%B9%D9%84-%D9%85%D8%AF%D8%B1%D8%A8-%D8%B7%D8%B1%D8%A7%D8%A8%D8%B2%D9%88%D9%86-%D9%81%D9%8A-%D8%AD%D8%A7%D9%84-%D8%BA%D9%8A%D8%A7%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%B5%D9%84%D8%A7%D8%AD-%D8%B9%D9%86-%D8%A7%D9%84%D8%AF%D9%8A%D8%B1%D8%A8%D9%8A",
+"2026-12-13"
+],
+[
+"ahram",
+"afr",
+"نجوم صن داونز يشيدون بـ ويليامز بعد توهجه في قطر",
+"https://gate.ahram.org.eg/News/6032248.aspx",
+"2026-12-13"
+],
+[
+"ahram",
+"other",
+"رئيس الوزراء يترأس اجتماع اللجنة العليا المنظمة لدورة الألعاب الإفريقية الـ 14 بالقاهرة 2027",
+"https://gate.ahram.org.eg/News/6032200.aspx",
+"2026-12-13T12:53"
+],
+[
+"bein",
+"eng",
+"التعادل المثير يحسم مواجهة مانشستر سيتي وتشلسي",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A-%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%A7%D8%B2/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D8%AF%D9%84-%D8%A7%D9%84%D9%85%D8%AB%D9%8A%D8%B1-%D9%8A%D8%AD%D8%B3%D9%85-%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1-%D8%B3%D9%8A%D8%AA%D9%8A-%D9%88%D8%AA%D8%B4%D9%84%D8%B3%D9%8A-2026-12-12",
+"2026-12-12"
+],
+[
+"bein",
+"esp",
+"برشلونة يكتسح ملقا بسداسية ويعزز صدارته",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/la-liga/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A3%D9%87%D8%AF%D8%A7%D9%81-%D9%81%D9%8A-%D9%84%D8%A7-%D8%B1%D9%88%D8%B2%D8%A7%D9%84%D9%8A%D8%AF%D8%A7-%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9-%D9%8A%D9%83%D8%AA%D8%B3%D8%AD-%D9%85%D9%84%D9%82%D8%A7-%D8%A8%D8%B3%D8%AF%D8%A7%D8%B3%D9%8A%D8%A9-%D9%88%D9%8A%D8%B9%D8%B2%D8%B2-%D8%B5%D8%AF%D8%A7%D8%B1%D8%AA%D9%87-2026-12-12",
+"2026-12-12"
+],
+[
+"bein",
+"world",
+"سان جيرمان يحسم الديربي ويهزم باريس أف سي بثنائية",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3-%D8%B3%D8%A7%D9%86-%D8%AC%D9%8A%D8%B1%D9%85%D8%A7%D9%86-%D9%8A%D8%AD%D8%B3%D9%85-%D8%A7%D9%84%D8%AF%D9%8A%D8%B1%D8%A8%D9%8A-%D9%88%D9%8A%D9%87%D8%B2%D9%85-%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3-%D8%A3%D9%81-%D8%B3%D9%8A-%D8%A8%D8%AB%D9%86%D8%A7%D8%A6%D9%8A%D8%A9-2026-12-12",
+"2026-12-12"
+],
+[
+"bein",
+"afr",
+"صندوانز يضرب موعداً مع باريس سان جيرمان في نهائي كأس القارات للأندية",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D9%84%D9%84%D8%A3%D9%86%D8%AF%D9%8A%D8%A9/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D8%A8%D8%B1%D9%83%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%B1%D8%AC%D9%8A%D8%AD-%D9%85%D8%A7%D9%85%D9%8A%D9%84%D9%88%D8%AF%D9%8A-%D8%B5%D9%86%D8%AF%D9%88%D8%A7%D9%86%D8%B2-%D9%8A%D8%AA%D9%88-%D8%AC-%D8%A8%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D9%8A-%D8%A3%D9%85%D8%A7%D9%85-%D8%A8%D8%A7%D9%84%D9%85%D9%8A%D8%B1%D8%A7%D8%B3-%D9%88%D9%8A%D8%B6%D8%B1%D8%A8-%D9%85%D9%88%D8%B9%D8%AF%D8%A7-%D9%85%D8%B9-%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3-%D8%B3%D8%A7%D9%86-%D8%AC%D9%8A%D8%B1%D9%85%D8%A7%D9%86-%D9%81%D9%8A-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A-2026-12-12",
+"2026-12-12"
+],
+[
+"bein",
+"world",
+"غلطة سراي يعزز صدارته بفوز عريض أمام أيوب سبور",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A-%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%A7%D8%B2/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%85%D9%84%D8%AE%D8%B5-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%A3%D9%8A%D9%88%D8%A8-%D8%B3%D8%A8%D9%88%D8%B1-%D9%88%D8%BA%D9%84%D8%B7%D8%A9-%D8%B3%D8%B1%D8%A7%D9%8A-2026-12-12",
+"2026-12-12"
+],
+[
+"bein",
+"afr",
+"شباب بلوزداد يحقق فوزاً كبيراً أمام رد أروز",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D9%8A%D9%82%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D8%B4%D8%A8%D8%A7%D8%A8-%D8%A8%D9%84%D9%88%D8%B2%D8%AF%D8%A7%D8%AF-%D9%8A%D8%AD%D9%82%D9%82-%D9%81%D9%88%D8%B2%D8%A7-%D9%83%D8%A8%D9%8A%D8%B1%D8%A7-%D8%A3%D9%85%D8%A7%D9%85-%D8%B1%D8%AF-%D8%A3%D8%B1%D9%88%D8%B2-2026-12-12",
+"2026-12-12"
+],
+[
+"bein",
+"world",
+"ريفر بليت يتوج بطلاً للمرحلة الختامية",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D8%B1%D9%8A%D9%81%D8%B1-%D8%A8%D9%84%D9%8A%D8%AA-%D9%8A%D8%AA%D9%88%D8%AC-%D8%A8%D8%B7%D9%84%D8%A7-%D9%84%D9%84%D9%85%D8%B1%D8%AD%D9%84%D8%A9-%D8%A7%D9%84%D8%AE%D8%AA%D8%A7%D9%85%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A3%D8%B1%D8%AC%D9%86%D8%AA%D9%8A%D9%86%D9%8A-2026-12-13",
+"2026-12-13"
+],
+[
+"bein",
+"esp",
+"راسينغ سانتاندير يُجبر بيتيس على اقتسام النقاط",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/la-liga/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%85%D9%84%D8%AE%D8%B5-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%B1%D9%8A%D8%A7%D9%84-%D8%A8%D9%8A%D8%AA%D9%8A%D8%B3-%D9%88%D8%B1%D8%A7%D8%B3%D9%8A%D9%86%D8%BA-%D8%B3%D8%A7%D9%86%D8%AA%D8%A7%D9%86%D8%AF%D9%8A%D8%B1-2026-12-13",
+"2026-12-13"
+],
+[
+"bein",
+"world",
+"لونس يعود بنقاط الفوز من أرض نيس",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%85%D9%84%D8%AE%D8%B5-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%86%D9%8A%D8%B3-%D9%88%D9%84%D8%A7%D9%86%D8%B3-2026-12-13",
+"2026-12-13"
+],
+[
+"bein",
+"world",
+"شاهد ملخص وأهداف مباراة لوهافر ولومان",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%85%D9%84%D8%AE%D8%B5-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%84%D9%88%D9%87%D8%A7%D9%81%D8%B1-%D9%88%D9%84%D9%88-%D9%85%D8%A7%D9%86-2026-12-13",
+"2026-12-13"
+],
+[
+"bein",
+"world",
+"شاهد ملخص مباراة بريست وتروا",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%85%D9%84%D8%AE%D8%B5-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%A8%D8%B1%D9%8A%D8%B3%D8%AA-%D9%88%D8%AA%D8%B1%D9%88%D8%A7-2026-12-13",
+"2026-12-13"
+],
+[
+"bein",
+"world",
+"التعادل الإيجابي يحسم مباراة أوكسير وتولوز",
+"https://www.beinsports.com/ar-mena/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%85%D9%84%D8%AE%D8%B5-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%A3%D9%88%D9%83%D8%B3%D9%8A%D8%B1-%D9%88%D8%AA%D9%88%D9%84%D9%88%D8%B2-2026-12-12",
+"2026-12-12"
+]
+]
+}
+</script>
+
+<script type="application/json" id="matchData">
+{
+"date":"2026-12-13",
+"snap":"2026-12-13T14:10",
+"comps":[
+{"g":"arab","n":"الدوري الإماراتي","m":[
+["خورفكان","عجمان","14:45","https://www.filgoal.com/matches/379990/"],
+["اتحاد كلباء","الوحدة","14:45","https://www.filgoal.com/matches/379989/"],
+["الظفرة","النصر","17:30","https://www.filgoal.com/matches/379991/"],
+["يونايتد إف سي","الجزيرة","17:30","https://www.filgoal.com/matches/379992/"]]},
+{"g":"arab","n":"الدوري المغربي","m":[
+["اتحاد طنجة","نهضة بركان","18:00","https://www.filgoal.com/matches/380334/"],
+["الوداد الرياضي","المغرب الفاسي","20:00","https://www.filgoal.com/matches/380335/"],
+["اتحاد تواركة","الجيش الملكي","22:00","https://www.yallakora.com/morrocan-league/3043/match/114943"]]},
+{"g":"arab","n":"الدوري التونسي","m":[
+["الصفاقسي","حمام الأنف","15:00","https://www.filgoal.com/matches/380353/"],
+["الملعب التونسي","الترجي","15:00","https://www.filgoal.com/matches/380354/"]]},
+{"g":"arab","n":"دوري نجوم العراق","m":[
+["أربيل","النفط","16:00","https://www.filgoal.com/matches/380775/"],
+["الزوراء","نوروز","18:30","https://www.filgoal.com/matches/380776/"]]},
+{"g":"eu","n":"الدوري الإنجليزي","m":[
+["أرسنال","بورنموث","16:00","https://www.filgoal.com/matches/375635/"],
+["سندرلاند","نوتنجهام فورست","16:00","https://www.filgoal.com/matches/375644/"],
+["برايتون","إيفرتون","16:00","https://www.filgoal.com/matches/375636/"],
+["كوفنتري سيتي","أستون فيلا","18:30","https://www.filgoal.com/matches/375637/"],
+["كريستال بالاس","مانشستر يونايتد","21:00","https://www.filgoal.com/matches/375638/"]]},
+{"g":"eu","n":"الدوري الإسباني","m":[
+["أتلتيكو مدريد","فالنسيا","15:00","https://www.filgoal.com/matches/375532/"],
+["ديبورتيفو لاكورونيا","أتلتيك بلباو","17:15","https://www.filgoal.com/matches/375533/"],
+["ريال سوسيداد","خيتافي","19:30","https://www.filgoal.com/matches/375540/"],
+["ريال مدريد","أوساسونا","22:00","https://www.filgoal.com/matches/375539/"]]},
+{"g":"eu","n":"الدوري الإيطالي","m":[
+["لاتسيو","روما","13:30","https://www.yallakora.com/serie-a/3035/match/114683","0-0"],
+["إنتر","تورينو","16:00","https://www.filgoal.com/matches/374245/"],
+["بارما","فيورنتينا","19:00","https://www.filgoal.com/matches/374250/"],
+["نابولي","ميلان","21:45","https://www.filgoal.com/matches/374249/"]]},
+{"g":"eu","n":"الدوري الألماني","m":[
+["ماينز","فرايبورج","16:30","https://www.filgoal.com/matches/380326/"],
+["هوفنهايم","بايرن ميونيخ","18:30","https://www.filgoal.com/matches/380327/"],
+["فيردر بريمن","باير ليفركوزن","20:30","https://www.filgoal.com/matches/380328/"]]},
+{"g":"eu","n":"الدوري الفرنسي","m":[
+["لوريان","ليل","16:00","https://www.filgoal.com/matches/380527/"],
+["رين","موناكو","18:15","https://www.filgoal.com/matches/380528/"],
+["ليون","مارسيليا","21:45","https://www.filgoal.com/matches/380529/"]]},
+{"g":"eu","n":"الدوري التركي","m":[
+["كوجالي سبور","جنتشلربيرليجي","12:30","https://www.yallakora.com/turkish-super-lig/3039/match/114800","2-1"],
+["جوزتيبي","كونيا سبور","15:00","https://www.filgoal.com/matches/380575/"],
+["ريزه سبور","باشاك شهير","15:00","https://www.filgoal.com/matches/380576/"],
+["فنربخشة","طرابزون سبور","18:00","https://www.filgoal.com/matches/380577/"]]},
+{"g":"eu","n":"الدوري البرتغالي","m":[
+["كازا بيا","ناسيونال ماديرا","17:30","https://www.filgoal.com/matches/380534/"],
+["موريرينسي","فاماليكاو","17:30","https://www.filgoal.com/matches/380535/"],
+["فيتوريا جيماريش","ألفيركا","20:00","https://www.filgoal.com/matches/380536/"],
+["بورتو","إشتريلا أمادورا","22:30","https://www.filgoal.com/matches/380537/"]]},
+{"g":"world","n":"كأس العالم تحت 17 عامًا","m":[
+["السنغال","فرنسا","14:30","https://www.filgoal.com/matches/380798/"],
+["إسبانيا","إيطاليا","18:00","https://www.filgoal.com/matches/380799/"]]},
+{"g":"world","n":"مباريات ودية دولية","m":[
+["أمريكا","جامايكا","22:30","https://www.filgoal.com/matches/379829/"]]}
+]
+}
+</script>
+
+<script type="application/json" id="videoData">
+{
+"updated": "2026-12-13T14:44",
+"channels": {
+"bein": {
+"n": "beIN SPORTS",
+"u": "https://www.youtube.com/@beinsports"
+},
+"thmanyah": {
+"n": "رياضة ثمانية",
+"u": "https://www.youtube.com/@thmanyahsports"
+},
+"on": {
+"n": "ON Sport",
+"u": "https://www.youtube.com/@ONSporteg"
+},
+"koraplus": {
+"n": "كورة بلس",
+"u": "https://www.youtube.com/@koraplusegy"
+}
+},
+"items": [
+[
+"bein",
+"WvvomNCoCsM",
+"ملخص مباراة ريال بيتيس وراسينغ سانتاندير | الدوري الإسباني - الجولة 16",
+"2026-12-13T00:44"
+],
+[
+"bein",
+"ychtnoxYTjo",
+"ملخص مباراة بريست وتروا | الدوري الفرنسي - الجولة 14",
+"2026-12-13T00:44"
+],
+[
+"bein",
+"ka6OSEwl074",
+"ملخص مباراة لوهافر ولو مان | الدوري الفرنسي - الجولة 14",
+"2026-12-13T00:44"
+],
+[
+"bein",
+"ovBRU5vwIEQ",
+"ملخص مباراة نيس ولونس | الدوري الفرنسي - الجولة 14",
+"2026-12-13T00:44"
+],
+[
+"bein",
+"Pwgh0dDyQ1A",
+"ملخص مباراة ملقا وبرشلونة | الدوري الإسباني - الجولة 16",
+"2026-12-13T00:44"
+],
+[
+"bein",
+"2zc1RlQ9Nw4",
+"ملخص مباراة أيوب سبور وغالطة سراي | الدوري التركي الممتاز - الجولة 15",
+"2026-12-12T20:44"
+],
+[
+"thmanyah",
+"ap6UQj7JFuM",
+"بيرغوين يتحدث مع شرقي",
+"2026-12-13T14:28"
+],
+[
+"thmanyah",
+"uUurzQJZ1QY",
+"النصر يستغل سقوط الهلال في فخ التعادل وديربي جدة بلا فائز! | بودكاست مرتدة",
+"2026-12-13T09:44"
+],
+[
+"thmanyah",
+"iCqMVxpb1pQ",
+"النصر يهزم الشباب والتحكيم المحلي يثير الجدل! | المنصة مع تركي العجمة",
+"2026-12-13T01:44"
+],
+[
+"thmanyah",
+"ZPDLHuP4dwY",
+"ملخص المباراة: الاتفاق ضد الحزم 2-1 | الجولة 15 من دوري روشن السعودي",
+"2026-12-13T00:44"
+],
+[
+"thmanyah",
+"lnQNOpZ1hQs",
+"ردة فعل مباراة النصر ضد الشباب - عودة العالمي! | استديو الجماهير",
+"2026-12-13T00:44"
+],
+[
+"thmanyah",
+"6l5ASohRsEA",
+"كيف يُدار ديربي جدة خلف الكواليس؟ | المؤتمر مع نواف العقيّل",
+"2026-12-12T23:44"
+],
+[
+"thmanyah",
+"mrJEEVERcus",
+"قابلت نجوم الاتحاد والأهلي في ديربي جدة! | خارج التغطية مع شرقي",
+"2026-12-12T22:44"
+],
+[
+"thmanyah",
+"i4RsDW-j_To",
+"ملخص المباراة: النصر ضد الشباب 2-1 | الجولة 15 من دوري روشن السعودي",
+"2026-12-12T22:44"
+],
+[
+"thmanyah",
+"D7xnZg6vidQ",
+"أهداف المباراة: النصر ضد الشباب 2-1 | الجولة 15 من دوري روشن السعودي",
+"2026-12-12T21:44"
+],
+[
+"thmanyah",
+"1ch33m8BU10",
+"أهداف المباراة: الاتفاق ضد الحزم 2-1 | الجولة 15 من دوري روشن السعودي",
+"2026-12-12T20:44"
+],
+[
+"on",
+"emwD43I1pS4",
+"ON TARGET - حلقة الأحد 13/12/2026 مع عبدالرحمن مجدي - الحلقة الكاملة",
+"2026-12-13T13:59"
+],
+[
+"on",
+"FvR2vMeY2Kw",
+"خالد متولي: تعيين موكوينا على رأس الجهاز الفني لبيراميدز قرار جيد.. وجميع اللاعبين مستواهم جيد جدا",
+"2026-12-13T13:48"
+],
+[
+"on",
+"ebBWiA_8pAo",
+"خالد متولي: نتائج البنك الأهلي ليست مرضية.. ومستوى المقاولون بعد تولي سامي قمصان تصاعد بشكل ملحوظ",
+"2026-12-13T13:45"
+],
+[
+"on",
+"kHitmpYirCo",
+"أهلي طرابلس ينفي التفاوض لضم مصطفي محمد في يناير.. ومحمد صلاح يخضع لكشف طبي قبل مواجهة فنربخشة",
+"2026-12-13T13:44"
+],
+[
+"on",
+"RNEhHO3RZZo",
+"ON TARGET - مين الأعلى ومين في خطر في \"ترمومتر المدربين\"؟.. قراءة سريعة في تقييم مدربي الدوري",
+"2026-12-13T13:44"
+],
+[
+"on",
+"fnT7969SJlo",
+"ON TARGET - سامي قمصان يغير حسابات الأهلي في الميركاتو",
+"2026-12-13T13:44"
+],
+[
+"on",
+"EuW5cpZxD50",
+"تحذير شديد اللهجة من جهاز الزمالك لمحمد حمد.. وصرف راتب شهرين للجهاز الفني و3 أشهر لمدير الكرة",
+"2026-12-13T13:44"
+],
+[
+"on",
+"s_gnT_MQMmo",
+"معتمد جمال يناشد جماهير الزمالك لحضور مباراة سموحة.. عبدالرحمن مجدي يستعرض رسالة معتمد للجماهير",
+"2026-12-13T13:44"
+],
+[
+"on",
+"D0mOH8fA4uY",
+"مباراة | ريو بورجان - ريال مدريد | الجولة الثانية عشر - الدوري الإسباني لكرة السلة - رجال",
+"2026-12-13T10:44"
+],
+[
+"on",
+"XWwtBmVPXwY",
+"مباراة | أنجولا - الكونغو | نهائي كأس أمم إفريقيا لكرة اليد - سيدات",
+"2026-12-13T10:44"
+],
+[
+"koraplus",
+"_mT-7loKGAQ",
+"ملخص مباراة | الإسماعيلي 1-2 كهرباء الإسماعيلية | دوري المحترفين المصري",
+"2026-12-12"
+],
+[
+"koraplus",
+"N917azBHZds",
+"أهداف مباراة | الإسماعيلي 1-2 كهرباء الإسماعيلية | دوري المحترفين المصري",
+"2026-12-12"
+],
+[
+"koraplus",
+"1ym9F12AfYM",
+"أفضل 5 أهداف | الجولة الـ 10 | الدوري المصري 2026/2027",
+"2026-12-12"
+],
+[
+"koraplus",
+"cuB9kXlSAM4",
+"جميع أهداف الجولة الـ 10 | الدوري المصري 2026/2027",
+"2026-12-12"
+],
+[
+"koraplus",
+"9AJiP5w31OY",
+"ملخص مباراة | أبوقير للأسمدة 1-0 سموحة | الجولة الـ 10 | الدوري المصري 2026/2027",
+"2026-12-12"
+],
+[
+"koraplus",
+"mkTLkYjDqMg",
+"ملك محمود بسيوني، بطلة الجمهورية في السباحة، تكشف عن التحديات التي تواجهها",
+"2026-12-11"
+],
+[
+"koraplus",
+"jcvl1UzKBJU",
+"على رواقة.. اتفرج على أخر دقائق مباراة الأهلي وغزل المحلة المجنونة في دوري ORA",
+"2026-12-11"
+],
+[
+"koraplus",
+"u9vw4yRNJ1w",
+"ملخص مباراة | غزل المحلة 1-2 الأهلي | الجولة الـ 10 | الدوري المصري 2026/2027",
+"2026-12-11"
+],
+[
+"koraplus",
+"LCzDPNVZMV8",
+"أهداف مباراة | غزل المحلة 1-2 الأهلي | الجولة الـ 10 | الدوري المصري 2026/2027",
+"2026-12-11"
+],
+[
+"koraplus",
+"jDX9JkR6GIM",
+"زيزو يسجل هدف الأهلي الثاني أمام غزل المحلة | الدوري المصري 2026/2027",
+"2026-12-11"
+]
+]
+}
+</script>
+
+<script>
+{
+const D=JSON.parse(document.getElementById('news').textContent);
+const S=D.sources;
+const CATS=[['all','الكل'],['egy','الكرة المصرية'],['eng','الدوري الإنجليزي'],['esp','الكرة الإسبانية'],['sau','الدوري السعودي'],['arab','الكرة العربية'],['afr','الكرة الإفريقية'],['world','كرة عالمية'],['other','رياضات أخرى']];
+const CN=Object.fromEntries(CATS);
+const M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(u)?u:'#';
+const items=D.items.map(([s,c,t,u,d],i)=>({s,c,t,u,d,i,k:d.length>10?d:d+'T00:00'})).sort((a,b)=>a.k<b.k?1:a.k>b.k?-1:a.i-b.i);
+const when=d=>{const [y,m,dd]=d.slice(0,10).split('-');let s=(+dd)+' '+M[+m-1];if(d.length>10)s+=' · '+d.slice(11,16);return s};
+const st={cat:'all',src:'all',q:''};
+try{const r=localStorage.getItem('nbd-src');if(r&&(r==='all'||S[r]))st.src=r}catch(e){}
+
+document.getElementById('upd').textContent='آخر تحديث: '+when(D.updated)+' (بتوقيت القاهرة)';
+document.getElementById('srcList').innerHTML=Object.values(S).map(x=>`<li><a href="${safe(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a></li>`).join('');
+document.getElementById('note').textContent='عدد الأخبار في هذه النسخة: '+items.length+' من '+Object.keys(S).length+' مصادر. أوقات بعض الأخبار تقريبية حسب ما يعرضه الموقع المصدر.';
+
+const L=items[0];
+const lead=document.getElementById('lead');lead.href=safe(L.u);
+document.getElementById('leadT').textContent=L.t;
+document.getElementById('leadM').innerHTML=`<span class="src">${esc(S[L.s].n)}</span><span>${esc(CN[L.c])}</span><span>${esc(when(L.d))}</span><span>اقرأ الخبر من المصدر ←</span>`;
+document.getElementById('top5').innerHTML=items.slice(1,6).map(x=>`<li><div><a href="${safe(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="meta"><span>${esc(S[x.s].n)}</span><span>${esc(when(x.d))}</span></div></div></li>`).join('');
+
+const cats=document.getElementById('cats');
+cats.innerHTML=CATS.filter(([k])=>k==='all'||items.some(x=>x.c===k)).map(([k,n])=>`<button data-c="${k}" aria-pressed="${k===st.cat}">${esc(n)}</button>`).join('');
+const srcs=document.getElementById('srcs');
+srcs.innerHTML=[['all','كل المصادر'],...Object.entries(S).map(([k,v])=>[k,v.n])].map(([k,n])=>`<button class="chip" data-s="${k}" aria-pressed="${k===st.src}">${esc(n)}</button>`).join('');
+
+const grid=document.getElementById('grid'),count=document.getElementById('count');
+function draw(){
+  const q=st.q.trim();
+  const list=items.filter(x=>(st.cat==='all'||x.c===st.cat)&&(st.src==='all'||x.s===st.src)&&(!q||x.t.includes(q)));
+  count.textContent=list.length+' خبر';
+  grid.innerHTML=list.length?list.map(x=>`<a class="card" href="${safe(x.u)}" target="_blank" rel="noopener"><div><div class="cat">${esc(CN[x.c])}</div><h3>${esc(x.t)}</h3></div><div class="meta"><span class="src">${esc(S[x.s].n)}</span><span>${esc(when(x.d))}</span><span class="go">المصدر ↗</span></div></a>`).join(''):'<div class="empty">لا توجد أخبار مطابقة. جرّب كلمة أخرى أو قسمًا آخر.</div>';
+}
+cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;cats.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+srcs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.src=b.dataset.s;srcs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem('nbd-src',st.src)}catch(_){}draw()});
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
+draw();
+
+const MD=JSON.parse(document.getElementById('matchData').textContent);
+const G=[['all','الكل'],['arab','دوريات عربية'],['eu','أوروبا'],['world','منتخبات']];
+let mg='all';
+const mxBar=document.getElementById('mxBar'),comps=document.getElementById('comps');
+mxBar.innerHTML=G.map(([k,n])=>`<button data-g="${k}" aria-pressed="${k===mg}">${esc(n)}</button>`).join('');
+const cairoNow=()=>{try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return {d:`${p.year}-${p.month}-${p.day}`,m:(+p.hour)*60+(+p.minute)}}catch(e){const n=new Date();return {d:'',m:n.getHours()*60+n.getMinutes()}}};
+const snapM=(+MD.snap.slice(11,13))*60+(+MD.snap.slice(14,16));
+function mx(){
+  const now=cairoNow(),day=now.d===MD.date?0:(now.d>MD.date?1:-1);
+  let total=0,live=0;
+  comps.innerHTML=MD.comps.filter(c=>mg==='all'||c.g===mg).map(c=>`<div class="comp"><h3>${esc(c.n)}</h3>${c.m.map(([h,a,t,u,sc])=>{
+    total++;
+    const ko=(+t.slice(0,2))*60+(+t.slice(3,5)),dm=day===0?now.m-ko:(day>0?9999:-1);
+    let mid=esc(t),lab='لم تبدأ',cls='';
+    if(dm>=0&&dm<=115){live++;cls='live';lab='جارية الآن';mid=sc&&now.m-snapM<20?esc(sc.replace('-',' - ')):'مباشر';}
+    else if(dm>115){cls='done';lab='انتهت · النتيجة ↗';mid='—';}
+    return `<a class="m" href="${safe(u)}" target="_blank" rel="noopener"><span class="h">${esc(h)}</span><span class="c">${mid}<span class="s ${cls}">${lab}</span></span><span class="a">${esc(a)}</span></a>`}).join('')}</div>`).join('');
+  document.getElementById('mxFoot').innerHTML=`${total} مباراة${live?` · ${live} جارية الآن`:''}. الحالة تُحسب من موعد البداية؛ للنتيجة اللحظية افتح المباراة على <a href="https://www.filgoal.com/matches/" target="_blank" rel="noopener">في الجول</a> أو <a href="https://www.yallakora.com/match-center" target="_blank" rel="noopener">يلا كورة</a>.`;
+}
+mxBar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mg=b.dataset.g;mxBar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));mx()});
+mx();
+const mxTimer=setInterval(mx,60000);
+
+const VD=JSON.parse(document.getElementById('videoData').textContent);
+const VC={bein:'#5b2a86',thmanyah:'#1f5f4a',on:'#8a1c1c',koraplus:'#1d4f91'};
+const canEmbed=!/claude|anthropic|usercontent/i.test(location.hostname);
+let vch='all';
+const vbar=document.getElementById('vbar'),vrow=document.getElementById('vrow');
+const ago=d=>{const t=new Date(d.length>10?d+':00+02:00':d+'T12:00:00+02:00');const m=Math.max(0,Math.round((Date.now()-t)/60000));if(m<60)return 'منذ '+m+' دقيقة';const h=Math.round(m/60);if(h<24)return 'منذ '+h+' ساعة';return 'منذ '+Math.round(h/24)+' يوم'};
+vbar.innerHTML=[['all','كل القنوات'],...Object.entries(VD.channels).map(([k,v])=>[k,v.n])].map(([k,n])=>`<button class="chip" data-v="${k}" aria-pressed="${k===vch}">${esc(n)}</button>`).join('');
+function vdraw(){
+  const list=VD.items.filter(x=>vch==='all'||x[0]===vch).sort((a,b)=>(a[3].length>10?a[3]:a[3]+'T00:00')<(b[3].length>10?b[3]:b[3]+'T00:00')?1:-1);
+  vrow.innerHTML=list.map(([c,id,t,d])=>{const sid=/^[\w-]{11}$/.test(id)?id:'';return `<a class="vc" href="https://www.youtube.com/watch?v=${sid}" target="_blank" rel="noopener" data-id="${sid}" data-t="${esc(t)}" style="--c1:${VC[c]||'#333'}"><div class="vth"><img src="thumbs/${sid}.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ch">${esc(VD.channels[c].n)}</span><span class="pl"></span></div><div class="vb"><h3>${esc(t)}</h3><div class="meta"><span>${esc(ago(d))}</span><span>${canEmbed?'شاهد هنا ▶':'يوتيوب ↗'}</span></div></div></a>`}).join('');
+  vrow.scrollTo({left:0});
+}
+vbar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vch=b.dataset.v;vbar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));vdraw()});
+const vstep=dir=>{const c=vrow.querySelector('.vc');vrow.scrollBy({left:dir*(c?c.offsetWidth+14:300),behavior:'smooth'})};
+document.getElementById('vprev').addEventListener('click',()=>vstep(1));
+document.getElementById('vnext').addEventListener('click',()=>vstep(-1));
+const vmod=document.getElementById('vmod'),vif=document.getElementById('vif');
+const vclose=()=>{vmod.classList.remove('on');vif.src='about:blank'};
+vrow.addEventListener('click',e=>{const a=e.target.closest('.vc');if(!a||!canEmbed||!a.dataset.id)return;e.preventDefault();vif.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&rel=0';document.getElementById('vmt').textContent=a.dataset.t;vmod.classList.add('on');document.getElementById('vclose').focus()});
+document.getElementById('vclose').addEventListener('click',vclose);
+vmod.addEventListener('click',e=>{if(e.target===vmod)vclose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&vmod.classList.contains('on'))vclose()});
+if(!canEmbed)document.getElementById('vxSub').textContent+=' اضغط على الفيديو لمشاهدته على يوتيوب.';
+vdraw();
+
+}
+</script>
+</body>
+</html>
