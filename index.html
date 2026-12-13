@@ -1691,6 +1691,11 @@ footer p{margin:6px 0;color:#aaa;max-width:70ch}
 "n": "معتصم",
 "u": "https://www.youtube.com/@muatsim1",
 "subs": "911K"
+},
+"selfie": {
+"n": "سيلفي سبورت",
+"u": "https://www.youtube.com/@selfiesport",
+"subs": "1.33M"
 }
 },
 "items": [
@@ -1873,6 +1878,42 @@ footer p{margin:6px 0;color:#aaa;max-width:70ch}
 "cLewlC9JvSc",
 "ريال مدريد بلباو: إلّا الحماقة !",
 "2026-12-07"
+],
+[
+"selfie",
+"zqu_B8LD59Q",
+"هل ينجح وليد الركراكي حيث تعثر أربعة مدربين في رين؟",
+"2026-12-12T19:00"
+],
+[
+"selfie",
+"NFrmgtZx024",
+"قصة كرة القدم الأمريكية .. إمبراطورية رياضية لا تحتاج إلى العالم",
+"2026-12-12"
+],
+[
+"selfie",
+"WiPUNcxye4U",
+"لماذا تحوّل قلوب الدفاع إلى أظهرة؟ الثورة التكتيكية الجديدة في كرة القدم",
+"2026-12-11"
+],
+[
+"selfie",
+"9FmDZzzyfe8",
+"ريال مدريد يهزم آرسنال .. سقوط ليفربول مع بورتو و إنتر مع بروسيا دورتموند",
+"2026-12-10"
+],
+[
+"selfie",
+"X_DKagkc270",
+"برشلونة يهزم مانشستر سيتي - صدمة بايرن ميونخ مع سلافيا براغ - مباريات دوري الأبطال",
+"2026-12-09"
+],
+[
+"selfie",
+"jTL9pbfYJqA",
+"إقالة جوزيه مورينيو - تعادلات ارسنال - طموح ميلان يكبر",
+"2026-12-08"
 ]
 ]
 }
@@ -2315,7 +2356,7 @@ if(!canEmbed)document.getElementById('vxSub').textContent+=' اضغط على ا�
 vdraw();
 
 const CD=JSON.parse(document.getElementById('creatorData').textContent);
-const CC={adnan:'#1a4d8f',bashar:'#8a1c4a',mamdouh:'#2d6b2d',talha:'#6b4a0c',muatsim:'#3d2a7a'};
+const CC={adnan:'#1a4d8f',bashar:'#8a1c4a',mamdouh:'#2d6b2d',talha:'#6b4a0c',muatsim:'#3d2a7a',selfie:'#0e5a6b'};
 let cch='all';
 const cbar=document.getElementById('cbar'),crow=document.getElementById('crow');
 cbar.innerHTML=[['all','كل صناع المحتوى'],...Object.entries(CD.channels).map(([k,v])=>[k,v.n+' · '+v.subs])].map(([k,n])=>`<button class="chip" data-v="${k}" aria-pressed="${k===cch}">${esc(n)}</button>`).join('');
