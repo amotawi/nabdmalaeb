@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b0d10;--ink:#eef1f4;--mute:#9aa3ad;--line:#23272d;--red:#c6ff3d;--on:#0b0d10;--card:#14181d;--hi:#ffd400}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:56px}
+html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Cairo,Tajawal,sans-serif;line-height:1.25;margin:0}
 a{color:inherit}
@@ -22,22 +22,28 @@ a{color:inherit}
 <body>
 
 <style>
-.live{position:sticky;top:0;z-index:40;background:#000;border-bottom:1px solid var(--line);font-size:14px}
-.live .wrap{display:flex;align-items:center;gap:12px;min-height:44px}
-.live .lb{flex:none;display:flex;align-items:center;gap:7px;font:900 14px Cairo,sans-serif;color:var(--red)}
-.live .lb i{width:9px;height:9px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 0 rgba(255,59,59,.7);animation:pulse 1.6s infinite}
-.live .lb.next{color:var(--mute)}.live .lb.next i{background:var(--mute);animation:none}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
-.live .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 0}
+.live{background:#000;border-bottom:1px solid var(--line)}
+.live .wrap{padding-block:8px 10px}
+.live .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px}
+.live .lb{display:flex;align-items:center;gap:8px;font:900 17px Cairo,sans-serif;color:var(--red)}
+.live .lb i{width:10px;height:10px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 0 rgba(255,59,59,.7);animation:pulse 1.6s infinite}
+.live .lb.next{color:var(--ink)}.live .lb.next i{background:var(--mute);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
+.live .all{color:var(--red);font:700 14px Cairo,sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center;padding-inline:4px}
+.live .row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-top:6px}
 .live .row::-webkit-scrollbar{display:none}
-.live a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;color:#eee;background:#14181d;border:1px solid #23272d;border-radius:999px;padding:5px 12px;white-space:nowrap}
-.live a:hover{border-color:var(--red)}
-.live a b{font:900 14px Cairo,sans-serif;color:var(--red);direction:ltr}
-.live a small{color:#9aa3ad;font-size:12px}
-.live a .mn{font-size:11px;color:var(--on);background:var(--red);border-radius:4px;padding:0 5px;font-weight:700}
-.live .all{flex:none;margin-inline-start:auto;color:#9aa3ad;font-size:13px;text-decoration:underline;background:none;border:0;padding:0 6px;min-height:44px;display:flex;align-items:center;border-radius:0}
+.live .mc{flex:0 0 min(78vw,240px);scroll-snap-align:start;display:grid;gap:6px;text-decoration:none;color:#eee;background:#14181d;border:1px solid #262b31;border-radius:12px;padding:10px 12px}
+.live .mc:hover,.live .mc:focus-visible{border-color:var(--red);outline:none}
+.live .mc .top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#9aa3ad;min-width:0}
+.live .mc .top span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live .tag{flex:none;font:700 12px Cairo,sans-serif;color:var(--on);background:var(--red);border-radius:5px;padding:1px 7px}
+.live .tag.t{background:#262b31;color:#eee}
+.live .tm{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 16px/1.3 Cairo,sans-serif}
+.live .tm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live .tm b{font:900 20px/1 Cairo,sans-serif;color:var(--red);min-width:1.2em;text-align:center}
+@media(min-width:900px){.live{position:sticky;top:0;z-index:40}.live .mc{flex-basis:220px}}
 </style>
-<div class="live" id="live" aria-label="مباريات مباشرة"><div class="wrap"><span class="lb" id="liveLb"><i></i>مباشر الآن</span><div class="row" id="liveRow"></div><a class="all" href="#matches">كل المباريات</a></div></div>
+<div class="live" id="live" aria-label="مباريات مباشرة"><div class="wrap"><div class="hd"><span class="lb" id="liveLb"><i></i>مباشر الآن</span><a class="all" href="#matches">كل المباريات ←</a></div><div class="row" id="liveRow"></div></div></div>
 
 
 <style>
@@ -1889,7 +1895,7 @@ function liveStrip(){
   if(!live.length){list=all.filter(x=>x.dm<0).sort((x,y)=>x.ko-y.ko).slice(0,8);next=true;}
   liveLb.className='lb'+(next?' next':'');
   liveLb.innerHTML='<i></i>'+(next?(list.length?'المباريات القادمة':'لا مباريات الآن'):'مباشر الآن');
-  liveRow.innerHTML=list.map(x=>{const fresh=x.sc&&now.m-snapM<20;const mid=next?esc(x.t):(fresh?esc(x.sc.replace('-',' - ')):'×');const mn=next?'':'<span class="mn">مباشر</span>';return `<a href="${safe(x.u)}" target="_blank" rel="noopener" title="${esc(x.c)}">${mn}<span>${esc(x.h)}</span><b>${mid}</b><span>${esc(x.a)}</span><small>${esc(x.c)}</small></a>`}).join('');
+  liveRow.innerHTML=list.map(x=>{const fresh=x.sc&&now.m-snapM<20;const [s1,s2]=fresh?x.sc.split('-'):['',''];const tag=next?`<span class="tag t">${esc(x.t)}</span>`:'<span class="tag">مباشر</span>';const sc=v=>next?'':`<b>${fresh?esc(v):'–'}</b>`;return `<a class="mc" href="${safe(x.u)}" target="_blank" rel="noopener"><div class="top"><span>${esc(x.c)}</span>${tag}</div><div class="tm"><span>${esc(x.h)}</span>${sc(s1)}</div><div class="tm"><span>${esc(x.a)}</span>${sc(s2)}</div></a>`}).join('');
 }
 liveStrip();
 const liveTimer=setInterval(liveStrip,60000);
