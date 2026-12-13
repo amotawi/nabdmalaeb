@@ -65,7 +65,7 @@ nav.cats button:focus-visible,.chip:focus-visible,input:focus-visible{outline:3p
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 11l7 5-2.7 8.3h-8.6L13 16z" fill="#111"/><path d="M20 2v9M27 16l8.5-3M24.3 24.3l5 7.5M15.7 24.3l-5 7.5M13 16l-8.5-3" stroke="#111" stroke-width="1.6"/></svg>
       نبض الملاعب
     </a>
-    <div class="upd" id="upd"></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="favbtn" id="favOpen" type="button">★ فرقي المفضلة</button><div class="upd" id="upd"></div></div>
   </div>
   <nav class="cats" aria-label="الأقسام"><div class="wrap scroll" id="cats"></div></nav>
 </header>
@@ -263,7 +263,35 @@ footer p{margin:6px 0;color:#aaa;max-width:70ch}
 .np .n{background:none;color:var(--ink)}
 .np button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 </style>
-<div class="np" id="np" role="dialog" aria-labelledby="npT"><b id="npT">فعّل إشعارات نبض الملاعب</b><p>نبّهك عند انطلاق المباريات الكبرى وأنت تتصفح الموقع.</p><div class="bs"><button class="y" id="npY">تفعيل</button><button class="n" id="npN">لا شكراً</button></div></div>
+<div class="np" id="np" role="dialog" aria-labelledby="npT"><b id="npT">فعّل إشعارات نبض الملاعب</b><p>اختر فرقك المفضلة ونبّهك عند انطلاق مبارياتها وأنت تتصفح الموقع.</p><div class="bs"><button class="y" id="npY">تفعيل</button><button class="n" id="npN">لا شكراً</button></div></div>
+
+<style>
+.favbtn{display:inline-flex;align-items:center;gap:6px;font:700 14px Cairo,sans-serif;background:rgba(255,255,255,.08);color:#fff;border:1px solid #2a2f36;border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.favbtn:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.fv{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
+.fv.on{display:flex}
+.fv .bx{background:#101317;border-top:3px solid var(--red);border-radius:16px 16px 0 0;width:min(640px,100%);max-height:88vh;display:flex;flex-direction:column}
+.fv .hd{padding:16px 18px 8px}
+.fv h3{font-size:20px}
+.fv .hd p{margin:4px 0 10px;color:var(--mute);font-size:14px}
+.fv input{width:100%;font:16px Tajawal,sans-serif;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#14181d;color:var(--ink)}
+.fv .ls{overflow:auto;padding:8px 18px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.fv .ls h4{width:100%;font:700 13px Cairo,sans-serif;color:var(--mute);margin:8px 0 0}
+.fv .tc{font:700 15px Cairo,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#14181d;color:var(--ink);cursor:pointer}
+.fv .tc[aria-pressed=true]{background:var(--red);color:var(--on);border-color:var(--red)}
+.fv .tc:focus-visible,.fv .ft button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.fv .ft{display:flex;gap:8px;align-items:center;padding:12px 18px 16px;border-top:1px solid var(--line)}
+.fv .ft span{margin-inline-end:auto;color:var(--mute);font-size:14px}
+.fv .ft button{font:700 15px Cairo,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+.fv .ft .sv{background:var(--red);color:var(--on);border-color:var(--red)}
+@media(min-width:700px){.fv{align-items:center}.fv .bx{border-radius:16px}}
+.star{color:var(--hi)}
+</style>
+<div class="fv" id="fv" role="dialog" aria-modal="true" aria-labelledby="fvT"><div class="bx">
+<div class="hd"><h3 id="fvT">فرقي المفضلة</h3><p>اختر الفرق التي تتابعها. ستصلك إشعارات انطلاق مبارياتها فقط، وتظهر بعلامة ★.</p><input id="fvQ" type="search" placeholder="ابحث عن فريق أو أضف اسمًا جديدًا…" aria-label="بحث عن فريق"></div>
+<div class="ls" id="fvL"></div>
+<div class="ft"><span id="fvC"></span><button id="fvX">إلغاء</button><button class="sv" id="fvS">حفظ</button></div>
+</div></div>
 
 <footer><div class="wrap">
   <h3>المصادر</h3>
@@ -1863,6 +1891,41 @@ document.querySelectorAll('[data-slot]').forEach(el=>{el.innerHTML=adHTML(AD[(+e
 const feedAds=()=>{let n=0;grid.querySelectorAll('.card').forEach((c,i)=>{if(i>0&&i%9===0){c.insertAdjacentHTML('beforebegin',adHTML(AD[(n++ +3)%AD.length]))}})};
 draw();
 
+const POP=[['الأهلي'],['الزمالك'],['بيراميدز'],['المصري'],['الإسماعيلي'],['منتخب مصر','مصر'],['ريال مدريد'],['برشلونة'],['أتلتيكو مدريد','اتلتيكو مدريد'],['ليفربول'],['مانشستر سيتي'],['مانشستر يونايتد'],['أرسنال','آرسنال'],['تشيلسي','تشلسي'],['توتنهام'],['باريس سان جيرمان','سان جيرمان'],['بايرن ميونيخ'],['يوفنتوس'],['إنتر','إنتر ميلان'],['ميلان','إيه سي ميلان'],['نابولي'],['الهلال'],['النصر'],['الاتحاد'],['الترجي','الترجى الرياضي'],['الوداد','الوداد الرياضي','الوداد البيضاوي'],['طرابزون سبور'],['فنربخشة']];
+const nrm=s=>String(s).replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+const FAV_KEY='nbd-fav';
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem(FAV_KEY)||'[]')}catch(e){}
+const favNames=()=>{const s=new Set();for(const f of FAV){s.add(nrm(f));const p=POP.find(x=>x[0]===f);if(p)p.forEach(a=>s.add(nrm(a)))}return s};
+let FS=favNames();
+const isFav=t=>FS.has(nrm(t));
+const fv=document.getElementById('fv'),fvL=document.getElementById('fvL'),fvQ=document.getElementById('fvQ'),fvC=document.getElementById('fvC');
+let pick=new Set();
+function fvDraw(){
+  const q=nrm(fvQ.value);
+  const today=[...new Set(MD.comps.flatMap(c=>c.m.flatMap(m=>[m[0],m[1]])))].filter(t=>!POP.some(p=>p.some(a=>nrm(a)===nrm(t))));
+  const extra=[...pick].filter(t=>!POP.some(p=>p[0]===t)&&!today.includes(t));
+  const chip=t=>`<button class="tc" type="button" data-t="${esc(t)}" aria-pressed="${pick.has(t)}">${pick.has(t)?'★ ':''}${esc(t)}</button>`;
+  const f=a=>a.filter(t=>!q||nrm(t).includes(q));
+  const pop=f(POP.map(p=>p[0])),td=f(today),ex=f(extra);
+  let out='';
+  if(ex.length)out+='<h4>فرق أضفتها</h4>'+ex.map(chip).join('');
+  if(pop.length)out+='<h4>الأكثر متابعة</h4>'+pop.map(chip).join('');
+  if(td.length)out+='<h4>فرق تلعب اليوم</h4>'+td.map(chip).join('');
+  if(q&&![...POP.map(p=>p[0]),...today,...extra].some(t=>nrm(t)===q))out+=`<h4>إضافة</h4><button class="tc" type="button" data-add="${esc(fvQ.value.trim())}">+ أضف «${esc(fvQ.value.trim())}»</button>`;
+  fvL.innerHTML=out||'<p style="color:var(--mute)">لا نتائج.</p>';
+  fvC.textContent=pick.size?('تم اختيار '+pick.size+' فريق'):'لم تختر فرقًا بعد';
+}
+const fvOpen=()=>{pick=new Set(FAV);fvQ.value='';fvDraw();fv.classList.add('on');fvQ.focus()};
+const fvClose=()=>fv.classList.remove('on');
+fvL.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.add){const t=b.dataset.add.slice(0,40);if(t)pick.add(t);fvQ.value='';}else{const t=b.dataset.t;pick.has(t)?pick.delete(t):pick.add(t)}fvDraw()});
+fvQ.addEventListener('input',fvDraw);
+document.getElementById('fvX').addEventListener('click',fvClose);
+fv.addEventListener('click',e=>{if(e.target===fv)fvClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fv.classList.contains('on'))fvClose()});
+document.getElementById('fvS').addEventListener('click',async()=>{FAV=[...pick];try{localStorage.setItem(FAV_KEY,JSON.stringify(FAV))}catch(e){}FS=favNames();fvClose();liveStrip();mx();
+  if(FAV.length&&npOK&&Notification.permission==='default'){let p='denied';try{p=await Notification.requestPermission()}catch(e){}npSet(p==='granted'?'yes':'no')}
+});
+document.getElementById('favOpen').addEventListener('click',fvOpen);
 const MD=JSON.parse(document.getElementById('matchData').textContent);
 const G=[['all','الكل'],['arab','دوريات عربية'],['eu','أوروبا'],['world','منتخبات']];
 let mg='all';
@@ -1879,23 +1942,26 @@ function mx(){
     let mid=esc(t),lab='لم تبدأ',cls='';
     if(dm>=0&&dm<=115){live++;cls='live';lab='جارية الآن';mid=sc&&now.m-snapM<20?esc(sc.replace('-',' - ')):'مباشر';}
     else if(dm>115){cls='done';lab='انتهت · النتيجة ↗';mid='—';}
-    return `<a class="m" href="${safe(u)}" target="_blank" rel="noopener"><span class="h">${esc(h)}</span><span class="c">${mid}<span class="s ${cls}">${lab}</span></span><span class="a">${esc(a)}</span></a>`}).join('')}</div>`).join('');
+    return `<a class="m" href="${safe(u)}" target="_blank" rel="noopener"><span class="h">${isFav(h)?'<i class="star">★</i> ':''}${esc(h)}</span><span class="c">${mid}<span class="s ${cls}">${lab}</span></span><span class="a">${isFav(a)?'<i class="star">★</i> ':''}${esc(a)}</span></a>`}).join('')}</div>`).join('');
   document.getElementById('mxFoot').innerHTML=`${total} مباراة${live?` · ${live} جارية الآن`:''}. الحالة تُحسب من موعد البداية؛ للنتيجة اللحظية افتح المباراة على <a href="https://www.filgoal.com/matches/" target="_blank" rel="noopener">في الجول</a> أو <a href="https://www.yallakora.com/match-center" target="_blank" rel="noopener">يلا كورة</a>.`;
 }
 mxBar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mg=b.dataset.g;mxBar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));mx()});
 mx();
 const mxTimer=setInterval(mx,60000);
 
+
+
 const liveRow=document.getElementById('liveRow'),liveLb=document.getElementById('liveLb');
 function liveStrip(){
   const now=cairoNow(),today=now.d===MD.date;
   const all=MD.comps.flatMap(c=>c.m.map(([h,a,t,u,sc])=>{const ko=(+t.slice(0,2))*60+(+t.slice(3,5));return {c:c.n,h,a,t,u,sc,ko,dm:today?now.m-ko:(now.d>MD.date?9999:-9999)}}));
-  const live=all.filter(x=>x.dm>=0&&x.dm<=115).sort((x,y)=>x.ko-y.ko);
+  const fz=x=>(isFav(x.h)||isFav(x.a))?0:1;
+  const live=all.filter(x=>x.dm>=0&&x.dm<=115).sort((x,y)=>fz(x)-fz(y)||x.ko-y.ko);
   let list=live,next=false;
-  if(!live.length){list=all.filter(x=>x.dm<0).sort((x,y)=>x.ko-y.ko).slice(0,8);next=true;}
+  if(!live.length){list=all.filter(x=>x.dm<0).sort((x,y)=>fz(x)-fz(y)||x.ko-y.ko).slice(0,8);next=true;}
   liveLb.className='lb'+(next?' next':'');
   liveLb.innerHTML='<i></i>'+(next?(list.length?'المباريات القادمة':'لا مباريات الآن'):'مباشر الآن');
-  liveRow.innerHTML=list.map(x=>{const fresh=x.sc&&now.m-snapM<20;const [s1,s2]=fresh?x.sc.split('-'):['',''];const tag=next?`<span class="tag t">${esc(x.t)}</span>`:'<span class="tag">مباشر</span>';const sc=v=>next?'':`<b>${fresh?esc(v):'–'}</b>`;return `<a class="mc" href="${safe(x.u)}" target="_blank" rel="noopener"><div class="top"><span>${esc(x.c)}</span>${tag}</div><div class="tm"><span>${esc(x.h)}</span>${sc(s1)}</div><div class="tm"><span>${esc(x.a)}</span>${sc(s2)}</div></a>`}).join('');
+  liveRow.innerHTML=list.map(x=>{const fresh=x.sc&&now.m-snapM<20;const [s1,s2]=fresh?x.sc.split('-'):['',''];const tag=next?`<span class="tag t">${esc(x.t)}</span>`:'<span class="tag">مباشر</span>';const sc=v=>next?'':`<b>${fresh?esc(v):'–'}</b>`;return `<a class="mc" href="${safe(x.u)}" target="_blank" rel="noopener"><div class="top"><span>${esc(x.c)}</span>${tag}</div><div class="tm"><span>${isFav(x.h)?'<i class="star">★</i> ':''}${esc(x.h)}</span>${sc(s1)}</div><div class="tm"><span>${isFav(x.a)?'<i class="star">★</i> ':''}${esc(x.a)}</span>${sc(s2)}</div></a>`}).join('');
 }
 liveStrip();
 const liveTimer=setInterval(liveStrip,60000);
@@ -1907,13 +1973,13 @@ const npOK=('Notification' in window)&&window.self===window.top;
 const npEl=document.getElementById('np');
 if(npOK&&Notification.permission==='default'&&!npGet()){setTimeout(()=>npEl.classList.add('on'),4000)}
 document.getElementById('npN').addEventListener('click',()=>{npSet('no');npEl.classList.remove('on')});
-document.getElementById('npY').addEventListener('click',async()=>{npEl.classList.remove('on');let p='denied';try{p=await Notification.requestPermission()}catch(e){}npSet(p==='granted'?'yes':'no');if(p==='granted'){try{new Notification('نبض الملاعب',{body:'تم تفعيل الإشعارات ✅',lang:'ar',dir:'rtl'})}catch(e){}}});
+document.getElementById('npY').addEventListener('click',async()=>{npEl.classList.remove('on');if(!FAV.length){fvOpen();return}let p='denied';try{p=await Notification.requestPermission()}catch(e){}npSet(p==='granted'?'yes':'no');if(p==='granted'){try{new Notification('نبض الملاعب',{body:'تم تفعيل الإشعارات ✅',lang:'ar',dir:'rtl'})}catch(e){}}});
 function npKickoffs(){
   if(!npOK||Notification.permission!=='granted')return;
   const now=cairoNow();if(now.d!==MD.date)return;
   let sent={};try{sent=JSON.parse(localStorage.getItem('nbd-sent')||'{}')}catch(e){}
   for(const c of MD.comps)for(const [h,a,t,u] of c.m){const ko=(+t.slice(0,2))*60+(+t.slice(3,5)),dm=now.m-ko,id=MD.date+'|'+h+'|'+a;
-    if(dm>=0&&dm<=5&&!sent[id]){sent[id]=1;try{const n=new Notification('⚽ انطلقت المباراة',{body:h+' × '+a+' — '+c.n,lang:'ar',dir:'rtl',tag:id});n.onclick=()=>{window.open(u,'_blank')}}catch(e){}}}
+    if(dm>=0&&dm<=5&&!sent[id]&&(isFav(h)||isFav(a))){sent[id]=1;try{const n=new Notification('⚽ انطلقت المباراة',{body:h+' × '+a+' — '+c.n,lang:'ar',dir:'rtl',tag:id});n.onclick=()=>{window.open(u,'_blank')}}catch(e){}}}
   try{localStorage.setItem('nbd-sent',JSON.stringify(sent))}catch(e){}
 }
 npKickoffs();
