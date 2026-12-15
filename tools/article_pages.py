@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build one static page per summarised news story, plus sitemap.xml.
+"""Build one static page per summarised news story and per match, plus sitemap.xml.
+
+Match pages (SITE_DIR/m/<id>.html, id = hash of "home|away|date") are made for
+every match in matchData and kept for 3 days (m/index.json tracks dates).
 
 Usage: python3 article_pages.py SITE_DIR
 
@@ -43,23 +46,27 @@ def iso(d):
     return (d if len(d) > 10 else d + 'T12:00') + ':00+02:00'
 
 
-def crests(page_html, titles):
-    """Run the home page's crestsIn() on each title with node."""
+def run_crests(page_html, jobs):
+    """Run the home page's own crest code with node. jobs: ["t", title] ->
+    crest keys found in a headline; ["c", team, ctx] -> one crest key or ""."""
     m = re.search(r'<script type="application/json" id="crestData">(.*?)</script>', page_html, re.S)
-    a = page_html.index('const CREST=')
-    b = page_html.index('const crestRow=')
-    code = page_html[a:b]
+    code = page_html[page_html.index('const CREST='):page_html.index('const crestRow=')]
     js = ("const __c=" + json.dumps(m.group(1)) + ";const document={getElementById:()=>({textContent:__c})};\n"
-          + code + "\nconst T=JSON.parse(require('fs').readFileSync(0,'utf8'));"
-          "process.stdout.write(JSON.stringify(T.map(t=>crestsIn(t))));")
+          + code + "\nconst J=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+          "process.stdout.write(JSON.stringify(J.map(j=>j[0]==='t'?crestsIn(j[1]):(crestKey(j[1],j[2])||''))));")
     open('/tmp/_crests.js', 'w', encoding='utf-8').write(js)
+    ok = lambda k: bool(re.fullmatch(r'[a-z0-9_]+', k or ''))
     try:
-        r = subprocess.run(['node', '/tmp/_crests.js'], input=json.dumps(titles).encode(), capture_output=True, timeout=60)
+        r = subprocess.run(['node', '/tmp/_crests.js'], input=json.dumps(jobs).encode(), capture_output=True, timeout=60)
         out = json.loads(r.stdout)
-        return [[k for k in ks if re.fullmatch(r'[a-z0-9_]+', k)] for ks in out]
+        return [[k for k in v if ok(k)] if isinstance(v, list) else (v if ok(v) else '') for v in out]
     except Exception as ex:
         print('crests skipped:', ex)
-        return [[] for _ in titles]
+        return [[] if j[0] == 't' else '' for j in jobs]
+
+
+def crests(page_html, titles):
+    return run_crests(page_html, [['t', t] for t in titles])
 
 
 CSS = """:root{color-scheme:dark;--bg:#0b0d10;--ink:#eef1f4;--mute:#9aa3ad;--line:#23272d;--red:#c6ff3d;--on:#0b0d10;--card:#14181d}
@@ -139,6 +146,167 @@ def page(x, sources, sm, ks, more):
 """
 
 
+DAYS = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
+MCSS = """.sb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 12px;margin:14px 0}
+.tm{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font:800 17px/1.4 Cairo,sans-serif}
+.tm .bd{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#0b0d10;font:900 24px Cairo,sans-serif;overflow:hidden}
+.tm .bd img{width:46px;height:46px;object-fit:contain}
+.sc{text-align:center}.sc b{display:block;font:900 34px/1.2 Cairo,sans-serif;direction:ltr}.sc span{font-size:13px;color:var(--mute)}.sc span.live{color:var(--red);font-weight:800}"""
+
+
+def day_ar(d):
+    y, m, dd = map(int, d.split('-'))
+    return DAYS[datetime.date(y, m, dd).weekday()] + ' ' + f"{dd} {MONTHS[m - 1]} {y}"
+
+
+def msum(h, a, comp, date, t, sc, phase):
+    """phase: 'pre' (not started at the snapshot), 'in' (playing), 'post' (over)."""
+    when_ = f"يوم {day_ar(date)}"
+    mm = re.fullmatch(r'\s*(\d+)\s*-\s*(\d+)\s*', sc or '')
+    if mm and phase == 'in':
+        return f"تُلعب مباراة {h} و{a} ضمن {comp} {when_}، وكانت النتيجة {mm.group(1)}-{mm.group(2)} عند آخر تحديث، وتتحدث هنا مباشرة للمباريات المدعومة."
+    if not mm and phase == 'post':
+        return f"أقيمت مباراة {h} و{a} ضمن {comp} {when_} الساعة {t} بتوقيت القاهرة، والنتيجة النهائية متاحة في المصدر أدناه وتظهر هنا عند التحديث القادم."
+    if mm:
+        x, y = int(mm.group(1)), int(mm.group(2))
+        if x == y:
+            return f"تعادل {h} و{a} بنتيجة {x}-{y} في مباراتهما ضمن {comp} {when_}."
+        w, l, s1, s2 = (h, a, x, y) if x > y else (a, h, y, x)
+        return f"فاز {w} على {l} بنتيجة {s1}-{s2} في المباراة التي جمعتهما ضمن {comp} {when_}، وانطلقت الساعة {t} بتوقيت القاهرة."
+    return f"يلتقي {h} مع {a} ضمن {comp} {when_}، وتنطلق المباراة الساعة {t} بتوقيت القاهرة. تتحدث النتيجة هنا مباشرة أثناء اللعب للمباريات المدعومة."
+
+
+MJS = r"""(()=>{const E=document.body.dataset.espn,D=document.body.dataset.date;if(!/^[a-z0-9._]+:\d+$/.test(E||''))return;const [lg,id]=E.split(':');
+const H=document.body.dataset.h,A=document.body.dataset.a,C=document.body.dataset.c;
+async function go(){try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg+'/scoreboard?dates='+D.replace(/-/g,''),{cache:'no-store'});if(!r.ok)return;const j=await r.json();const ev=(j.events||[]).find(e=>e.id===id);if(!ev)return;
+const cp=ev.competitions[0].competitors,hm=cp.find(x=>x.homeAway==='home'),aw=cp.find(x=>x.homeAway==='away'),st=ev.status.type.state;if(st==='pre')return;
+const s1=+hm.score,s2=+aw.score;document.getElementById('sc').textContent=s1+' - '+s2;const L=document.getElementById('st');
+if(st==='in'){const d=ev.status.type.shortDetail||'';L.textContent='مباشر · '+(/half/i.test(d)||d==='HT'?'استراحة':(ev.status.displayClock||''));L.className='live';setTimeout(go,30000)}
+else{L.textContent='انتهت';L.className='';const S=document.getElementById('sum');S.textContent=s1===s2?`تعادل ${H} و${A} بنتيجة ${s1}-${s2} في مباراتهما ضمن ${C}.`:`فاز ${s1>s2?H:A} على ${s1>s2?A:H} بنتيجة ${Math.max(s1,s2)}-${Math.min(s1,s2)} في المباراة التي جمعتهما ضمن ${C}.`}}catch(e){}}
+go()})();"""
+
+
+def badge_html(name, key):
+    ini = e((name.replace('ال', '', 1) if name.startswith('ال') else name)[:1] or '?')
+    return f'<span class="bd">{f"<img src=../crests/{key}.webp alt=>" if key else ini}</span>'
+
+
+def match_page(c, mt, date, ck, others, snap):
+    h, a, t, u = mt[:4]
+    sc = mt[4] if len(mt) > 4 else ''
+    espn = mt[5] if len(mt) > 5 and re.fullmatch(r'[a-z0-9._]+:\d+', mt[5] or '') else ''
+    comp = c['n']
+    pid = hid(f"{h}|{a}|{date}")
+    url = f"{BASE}m/{pid}.html"
+    has = bool(re.fullmatch(r'\s*\d+\s*-\s*\d+\s*', sc or ''))
+    ko = int(t[:2]) * 60 + int(t[3:5])
+    if snap[:10] > date:
+        phase = 'post'
+    elif snap[:10] < date:
+        phase = 'pre'
+    else:
+        dm = int(snap[11:13]) * 60 + int(snap[14:16]) - ko
+        phase = 'pre' if dm < 0 else ('in' if dm <= 115 else 'post')
+    title = f"{h} {sc.replace('-', ' - ') if has else 'ضد'} {a} | {comp}"
+    sm = msum(h, a, comp, date, t, sc, phase)
+    desc = sm[:158]
+    src_dom = re.sub(r'^www\.', '', re.sub(r'^https?://([^/]+).*$', r'\1', u)) if u.startswith('https://') else ''
+    srcname = {'filgoal.com': 'في الجول', 'yallakora.com': 'يلا كورة', 'btolat.com': 'بطولات', 'kooora.com': 'كووورة'}.get(src_dom, src_dom)
+    ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": f"{h} ضد {a}", "sport": "Soccer",
+          "startDate": f"{date}T{t}:00+02:00", "eventStatus": "https://schema.org/EventScheduled", "description": sm,
+          "superEvent": {"@type": "SportsEvent", "name": comp}, "location": {"@type": "Place", "name": comp},
+          "homeTeam": {"@type": "SportsTeam", "name": h}, "awayTeam": {"@type": "SportsTeam", "name": a},
+          "url": url, "organizer": {"@type": "Organization", "name": comp}}
+    more = ''.join(f'<li><a href="{hid(o[0] + "|" + o[1] + "|" + date)}.html">{e(o[0])} × {e(o[1])}</a><span>{e(o[2])}{" · " + e(o[4]) if len(o) > 4 and o[4] else ""}</span></li>' for o in others)
+    status = {'post': 'انتهت', 'in': 'جارية عند آخر تحديث'}.get(phase, f'الساعة {e(t)} بتوقيت القاهرة')
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)} | نبض الملاعب</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:type" content="article"><meta property="og:site_name" content="نبض الملاعب"><meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{BASE}og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{BASE}og-image.png">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>{CSS}
+{MCSS}</style>
+</head>
+<body data-espn="{e(espn)}" data-date="{e(date)}" data-h="{e(h)}" data-a="{e(a)}" data-c="{e(comp)}">
+<header><div class="wrap"><a class="logo" href="../"><img src="../favicon.svg" alt="">نبض الملاعب</a><a class="home" href="../#matches">كل المباريات ←</a></div></header>
+<main class="wrap">
+<nav class="bc"><a href="../#matches">مباريات اليوم</a> › {e(comp)}</nav>
+<article>
+<h1>{e(h)} × {e(a)}</h1>
+<div class="meta"><span>{e(comp)}</span><time datetime="{date}T{t}:00+02:00">{e(day_ar(date))} · {e(t)}</time></div>
+<div class="sb"><div class="tm">{badge_html(h, ck.get(h, ''))}<span>{e(h)}</span></div><div class="sc"><b id="sc">{e(sc.replace('-', ' - ')) if has else e(t)}</b><span id="st">{status}</span></div><div class="tm">{badge_html(a, ck.get(a, ''))}<span>{e(a)}</span></div></div>
+<span class="lbl">ملخص نبض الملاعب</span>
+<p class="sum" id="sum">{e(sm)}</p>
+{f'<div class="srcb"><span>المصدر: {e(srcname)}</span><a class="btn" href="{e(u)}" target="_blank" rel="noopener">تفاصيل المباراة على {e(srcname)} ↗</a></div>' if src_dom else ''}
+</article>
+{f'<h2>مباريات أخرى في {e(comp)}</h2><ul class="more">{more}</ul>' if more else ''}
+</main>
+<footer class="wrap">نبض الملاعب يعرض مواعيد ونتائج المباريات ويحيل دائمًا إلى المصدر. <a href="../">العودة إلى الصفحة الرئيسية</a></footer>
+<script>{MJS}</script>
+</body>
+</html>
+"""
+
+
+def build_matches(site, ph):
+    m = re.search(r'<script type="application/json" id="matchData">\n?(.*?)\n?</script>', ph, re.S)
+    md = json.loads(m.group(1))
+    date = md['date']
+    out = os.path.join(site, 'm')
+    os.makedirs(out, exist_ok=True)
+    idx_path = os.path.join(out, 'index.json')
+    try:
+        idx = json.load(open(idx_path, encoding='utf-8'))
+    except Exception:
+        idx = {}
+    keys = [(c['n'], team) for c in md['comps'] for mt in c['m'] for team in mt[:2]]
+    # each competition's country context, with the page's own ctxOf()
+    try:
+        cx = subprocess.run(['node', '-e', ph[ph.index('const CTX'):ph.index('const crestKey')] +
+                             "\nconst J=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(J.map(ctxOf)))"],
+                            input=json.dumps([c['n'] for c in md['comps']]).encode(), capture_output=True, timeout=60)
+        ctxs = dict(zip([c['n'] for c in md['comps']], json.loads(cx.stdout)))
+    except Exception:
+        ctxs = {}
+    res = run_crests(ph, [['c', team, ctxs.get(comp, '')] for (comp, team) in keys]) if keys else []
+    ck = {}
+    for (comp, team), k in zip(keys, res):
+        ck.setdefault(comp, {})[team] = k
+    n = 0
+    for c in md['comps']:
+        for mt in c['m']:
+            others = [o for o in c['m'] if o is not mt]
+            pid = hid(f"{mt[0]}|{mt[1]}|{date}")
+            open(os.path.join(out, pid + '.html'), 'w', encoding='utf-8').write(match_page(c, mt, date, ck.get(c['n'], {}), others, md.get('snap', date + 'T00:00')))
+            idx[pid] = date; n += 1
+    cutoff = (datetime.date.fromisoformat(date) - datetime.timedelta(days=3)).isoformat()
+    removed = 0
+    for pid, d in list(idx.items()):
+        if d < cutoff:
+            idx.pop(pid)
+            fp = os.path.join(out, pid + '.html')
+            if os.path.exists(fp):
+                os.remove(fp); removed += 1
+    for f in os.listdir(out):
+        if f.endswith('.html') and f[:-5] not in idx:
+            os.remove(os.path.join(out, f)); removed += 1
+    json.dump(idx, open(idx_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+    print(f'match_pages={n} kept_total={len(idx)} removed={removed} with_crests={sum(1 for v in ck.values() for k in v.values() if k)}')
+    return idx
+
+
 def main(site):
     ph = open(os.path.join(site, 'index.html'), encoding='utf-8').read()
     m = re.search(r'<script type="application/json" id="news">\n?(.*?)\n?</script>', ph, re.S)
@@ -164,10 +332,13 @@ def main(site):
     for f in os.listdir(out):
         if f.endswith('.html') and f not in keep:
             os.remove(os.path.join(out, f)); removed += 1
+    midx = build_matches(site, ph)
     today = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=2)
     urls = [f'  <url><loc>{BASE}</loc><lastmod>{today:%Y-%m-%d}</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>']
     for x in withs:
         urls.append(f'  <url><loc>{BASE}n/{hid(x["u"])}.html</loc><lastmod>{x["d"][:10]}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>')
+    for pid, d in sorted(midx.items(), key=lambda kv: kv[1], reverse=True):
+        urls.append(f'  <url><loc>{BASE}m/{pid}.html</loc><lastmod>{d}</lastmod><changefreq>hourly</changefreq><priority>0.6</priority></url>')
     open(os.path.join(site, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
     print(f'pages={len(keep)} removed={removed} with_crests={sum(1 for k in ks if k)} sitemap_urls={len(urls)}')

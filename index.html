@@ -1954,7 +1954,8 @@ const safe=u=>/^https:\/\//.test(u)?u:'#';
 const SC={filgoal:'#0d5c2e',yallakora:'#7a1020',kooora:'#0b3d6b',btolat:'#5a2a8a',sky:'#123a5c',aljazeera:'#6b4a0c',alarabiya:'#0f4c5c',bein:'#4b1f7a',goal:'#1a1a1a',masrawy:'#8a2a12',ahram:'#2a3f5c'};
 const SUM=D.sum||{};const hid=u=>{let a=5381;for(const ch of u)a=(a*33+ch.codePointAt(0))>>>0;return a.toString(36)};
 const items=D.items.map(([s,c,t,u,d,im],i)=>({s,c,t,u,d,im:/^[0-9a-f]{14}\.jpg$/.test(im||'')?im:'',sm:typeof SUM[u]==='string'?SUM[u]:'',id:hid(u),i,k:d.length>10?d:d+'T00:00'})).sort((a,b)=>a.k<b.k?1:a.k>b.k?-1:a.i-b.i);
-const lk=x=>x.sm?`href="n/${x.id}.html"`:`href="${safe(x.u)}" target="_blank" rel="noopener"`;
+const PAGES=/(^|\.)nabdmalaeb\.com$|^localhost$/.test(location.hostname);
+const lk=x=>x.sm?(PAGES?`href="n/${x.id}.html"`:`href="#n-${x.id}"`):`href="${safe(x.u)}" target="_blank" rel="noopener"`;
 const when=d=>{const [y,m,dd]=d.slice(0,10).split('-');let s=(+dd)+' '+M[+m-1];if(d.length>10)s+=' · '+d.slice(11,16);return s};
 const st={cat:'all',src:'all',q:''};
 try{const r=localStorage.getItem('nbd-src');if(r&&(r==='all'||S[r]))st.src=r}catch(e){}
@@ -1966,7 +1967,7 @@ document.getElementById('note').textContent='عدد الأخبار في هذه �
 const lead=document.getElementById('lead'),leadSvg=lead.querySelector('svg.art');
 function hero(){
   const hl=items.filter(x=>st.cat==='all'||x.c===st.cat);if(!hl.length)return;
-  const L=hl[0];if(L.sm){lead.href='n/'+L.id+'.html';lead.removeAttribute('target')}else{lead.href=safe(L.u);lead.target='_blank'}
+  const L=hl[0];if(L.sm){lead.href=PAGES?'n/'+L.id+'.html':'#n-'+L.id;lead.removeAttribute('target')}else{lead.href=safe(L.u);lead.target='_blank'}
   const art=lead.querySelector('.art');
   if(L.im){if(art.tagName==='IMG')art.src='img/'+L.im;else{const im=document.createElement('img');im.className='art photo';im.alt='';im.src='img/'+L.im;im.onerror=()=>im.replaceWith(leadSvg);art.replaceWith(im);}}
   else if(art.tagName==='IMG')art.replaceWith(leadSvg);
@@ -1992,7 +1993,7 @@ function showArt(x){
 }
 function hideArt(){if(!nart.classList.contains('on'))return;nart.classList.remove('on');document.body.style.overflow='';document.title=BASE_TITLE;if(naBack&&naBack.focus)naBack.focus()}
 const BASE_TITLE=document.title;
-function route(){const m=/^#n-([0-9a-z]+)$/.exec(location.hash);if(m&&items.some(y=>y.id===m[1]&&y.sm)){location.replace('n/'+m[1]+'.html');return}const x=m&&items.find(y=>y.id===m[1]&&y.sm);if(x)showArt(x);else hideArt()}
+function route(){const m=/^#n-([0-9a-z]+)$/.exec(location.hash);if(PAGES&&m&&items.some(y=>y.id===m[1]&&y.sm)){location.replace('n/'+m[1]+'.html');return}const x=m&&items.find(y=>y.id===m[1]&&y.sm);if(x)showArt(x);else hideArt()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#n-"]');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();naPushed=true;history.pushState(null,'',a.getAttribute('href'));route()});
 const closeArt=()=>{if(naPushed){naPushed=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);hideArt()}};
 document.getElementById('naX').addEventListener('click',closeArt);
@@ -2081,6 +2082,7 @@ async function loadAllLeagues(){const lg=new Set();for(const c of MD.comps)for(c
   const ds=MD.date.replace(/-/g,'');
   await Promise.all([...lg].map(async s=>{try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+s+'/scoreboard?dates='+ds);if(!r.ok)return;const j=await r.json();for(const ev of j.events||[]){const cp=ev.competitions[0].competitors,hm=cp.find(x=>x.homeAway==='home'),aw=cp.find(x=>x.homeAway==='away');LOGO[ev.id]={h:hm.team.logo||'',a:aw.team.logo||''};if(cairoNow().d===MD.date)LS[ev.id]={st:ev.status.type.state,clk:String(ev.status.displayClock||''),det:ev.status.type.shortDetail||'',s1:String(hm.score??''),s2:String(aw.score??'')}}}catch(e){}}));
   liveStrip();mx();}
+const mHref=(h,a,u)=>PAGES?`href="m/${hid(h+'|'+a+'|'+MD.date)}.html"`:`href="${safe(u)}" target="_blank" rel="noopener"`;
 const espnOf=m=>m[5]&&/^[a-z0-9.]+:\d+$/.test(m[5])?m[5].split(':'):null;
 function lsState(m,dm){const e=espnOf(m),r=e&&LS[e[1]];if(r)return r;return {st:dm>=0&&dm<=115?'in':(dm>115?'post':'pre'),est:true}}
 async function pollLive(){
@@ -2103,8 +2105,8 @@ function mx(){
     const r=day===0?lsState(mm,dm):{st:dm>0?'post':'pre',est:true};
     let mid=esc(t),lab='لم تبدأ',cls='';
     if(r.st==='in'){live++;cls='live';if(r.est){lab='جارية الآن';mid=sc&&now.m-snapM<20?esc(sc.replace('-',' - ')):'مباشر';}else{lab='مباشر · '+esc(clkAr(r));mid=esc(r.s1)+' - '+esc(r.s2);}}
-    else if(r.st==='post'){cls='done';if(r.est){lab='انتهت · النتيجة ↗';mid='—';}else{lab='انتهت';mid=esc(r.s1)+' - '+esc(r.s2);}}
-    return `<a class="m" href="${safe(u)}" target="_blank" rel="noopener"><span class="h">${badge(h,logoOf(mm,'h'),ctxOf(c.n))}<span class="tn">${isFav(h)?'<i class="star">★</i> ':''}${esc(h)}</span></span><span class="c">${mid}<span class="s ${cls}">${lab}</span></span><span class="a"><span class="tn">${isFav(a)?'<i class="star">★</i> ':''}${esc(a)}</span>${badge(a,logoOf(mm,'a'),ctxOf(c.n))}</span></a>`}).join('')}</div>`).join('');
+    else if(r.st==='post'){cls='done';if(r.est){lab='انتهت · النتيجة';mid='—';}else{lab='انتهت';mid=esc(r.s1)+' - '+esc(r.s2);}}
+    return `<a class="m" ${mHref(h,a,u)}><span class="h">${badge(h,logoOf(mm,'h'),ctxOf(c.n))}<span class="tn">${isFav(h)?'<i class="star">★</i> ':''}${esc(h)}</span></span><span class="c">${mid}<span class="s ${cls}">${lab}</span></span><span class="a"><span class="tn">${isFav(a)?'<i class="star">★</i> ':''}${esc(a)}</span>${badge(a,logoOf(mm,'a'),ctxOf(c.n))}</span></a>`}).join('')}</div>`).join('');
   document.getElementById('mxFoot').innerHTML=`${total} مباراة${live?` · ${live} جارية الآن`:''}. النتائج المباشرة تتحدث تلقائيًا كل 30 ثانية للمباريات المدعومة، وباقي المباريات تُحسب حالتها من موعد البداية. للتفاصيل افتح المباراة على <a href="https://www.filgoal.com/matches/" target="_blank" rel="noopener">في الجول</a> أو <a href="https://www.yallakora.com/match-center" target="_blank" rel="noopener">يلا كورة</a>.`;
 }
 mxBar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mg=b.dataset.g;mxBar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));mx()});
@@ -2126,7 +2128,7 @@ function liveStrip(){
   liveRow.innerHTML=list.map(x=>{let s1='',s2='',known=false;if(!next){if(!x.r.est){s1=x.r.s1;s2=x.r.s2;known=true}else if(x.sc&&now.m-snapM<20){[s1,s2]=x.sc.split('-');known=true}}
     const tag=next?`<span class="tag t">${esc(x.t)}</span>`:`<span class="tag">${esc(x.r.est?'مباشر':clkAr(x.r))}</span>`;
     const sc=v=>next?'':`<b>${known?esc(v):'–'}</b>`;
-    return `<a class="mc" href="${safe(x.u)}" target="_blank" rel="noopener"><div class="top"><span>${esc(x.c)}</span>${tag}</div><div class="tm"><span class="tw">${badge(x.h,logoOf(x.mm,'h'),ctxOf(x.c))}<span>${isFav(x.h)?'<i class="star">★</i> ':''}${esc(x.h)}</span></span>${sc(s1)}</div><div class="tm"><span class="tw">${badge(x.a,logoOf(x.mm,'a'),ctxOf(x.c))}<span>${isFav(x.a)?'<i class="star">★</i> ':''}${esc(x.a)}</span></span>${sc(s2)}</div></a>`}).join('');
+    return `<a class="mc" ${mHref(x.h,x.a,x.u)}><div class="top"><span>${esc(x.c)}</span>${tag}</div><div class="tm"><span class="tw">${badge(x.h,logoOf(x.mm,'h'),ctxOf(x.c))}<span>${isFav(x.h)?'<i class="star">★</i> ':''}${esc(x.h)}</span></span>${sc(s1)}</div><div class="tm"><span class="tw">${badge(x.a,logoOf(x.mm,'a'),ctxOf(x.c))}<span>${isFav(x.a)?'<i class="star">★</i> ':''}${esc(x.a)}</span></span>${sc(s2)}</div></a>`}).join('');
 }
 liveStrip();
 const liveTimer=setInterval(liveStrip,60000);
