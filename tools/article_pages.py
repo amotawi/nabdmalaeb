@@ -151,7 +151,7 @@ MCSS = """.sb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 .tm{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font:800 17px/1.4 Cairo,sans-serif}
 .tm .bd{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#0b0d10;font:900 24px Cairo,sans-serif;overflow:hidden}
 .tm .bd img{width:46px;height:46px;object-fit:contain}
-.sc{text-align:center}.sc b{display:block;font:900 34px/1.2 Cairo,sans-serif;direction:ltr}.sc span{font-size:13px;color:var(--mute)}.sc span.live{color:var(--red);font-weight:800}"""
+.sc{text-align:center}.sc b{display:block;font:900 34px/1.2 Cairo,sans-serif;direction:rtl;unicode-bidi:isolate}.sc span{font-size:13px;color:var(--mute)}.sc span.live{color:var(--red);font-weight:800}"""
 
 
 def day_ar(d):
