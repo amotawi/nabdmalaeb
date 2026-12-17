@@ -212,10 +212,14 @@ def match_page(c, mt, date, ck, others, snap):
     desc = sm[:158]
     src_dom = re.sub(r'^www\.', '', re.sub(r'^https?://([^/]+).*$', r'\1', u)) if u.startswith('https://') else ''
     srcname = {'filgoal.com': 'في الجول', 'yallakora.com': 'يلا كورة', 'btolat.com': 'بطولات', 'kooora.com': 'كووورة'}.get(src_dom, src_dom)
+    end = (datetime.datetime.fromisoformat(f"{date}T{t}:00") + datetime.timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M:00+02:00')
+    teams = [{"@type": "SportsTeam", "name": h}, {"@type": "SportsTeam", "name": a}]
+    # No nested superEvent: Google validates it as its own Event (needs startDate/location).
     ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": f"{h} ضد {a}", "sport": "Soccer",
-          "startDate": f"{date}T{t}:00+02:00", "eventStatus": "https://schema.org/EventScheduled", "description": sm,
-          "superEvent": {"@type": "SportsEvent", "name": comp}, "location": {"@type": "Place", "name": comp},
-          "homeTeam": {"@type": "SportsTeam", "name": h}, "awayTeam": {"@type": "SportsTeam", "name": a},
+          "startDate": f"{date}T{t}:00+02:00", "endDate": end, "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": sm,
+          "image": [f"{BASE}og-image.png"], "location": {"@type": "Place", "name": comp},
+          "homeTeam": teams[0], "awayTeam": teams[1], "competitor": teams, "performer": teams,
           "url": url, "organizer": {"@type": "Organization", "name": comp}}
     more = ''.join(f'<li><a href="{hid(o[0] + "|" + o[1] + "|" + date)}.html">{e(o[0])} × {e(o[1])}</a><span>{e(o[2])}{" · " + e(o[4]) if len(o) > 4 and o[4] else ""}</span></li>' for o in others)
     status = {'post': 'انتهت', 'in': 'جارية عند آخر تحديث'}.get(phase, f'الساعة {e(t)} بتوقيت القاهرة')
