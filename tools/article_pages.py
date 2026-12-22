@@ -2,20 +2,23 @@
 """Build one static page per summarised news story and per match, plus sitemap.xml.
 
 Match pages (SITE_DIR/m/<id>.html, id = hash of "home|away|date") are made for
-every match in matchData and kept for 3 days (m/index.json tracks dates).
+every match in matchData and kept for KEEP_DAYS days (m/index.json tracks dates).
 
 Usage: python3 article_pages.py SITE_DIR
 
 For every item in the <script id="news"> block that has a summary in
 news["sum"], writes SITE_DIR/n/<id>.html (id = the same djb2 hash of the URL
 the home page uses), with its own title, description, canonical URL, Open
-Graph tags and NewsArticle JSON-LD. Pages for stories no longer listed are
-deleted. sitemap.xml is rewritten with the home page and every story page.
+Graph tags and NewsArticle JSON-LD. Pages for stories no longer listed stay
+online (they are linked from Facebook posts) until KEEP_DAYS after they were
+last listed (n/index.json tracks dates). sitemap.xml lists the home page and
+every story and match page still kept.
 Club crests are found with the home page's own crest code (run with node).
 """
 import datetime, html, json, os, re, subprocess, sys
 
 BASE = "https://nabdmalaeb.com/"
+KEEP_DAYS = 30  # old story/match pages stay this long so shared links keep working
 CN = {'egy': 'الكرة المصرية', 'eng': 'الدوري الإنجليزي', 'esp': 'الكرة الإسبانية', 'sau': 'الدوري السعودي',
       'arab': 'الكرة العربية', 'afr': 'الكرة الإفريقية', 'world': 'كرة عالمية', 'other': 'رياضات أخرى'}
 SC = {'filgoal': '#0d5c2e', 'yallakora': '#7a1020', 'kooora': '#0b3d6b', 'btolat': '#5a2a8a', 'sky': '#123a5c',
@@ -295,7 +298,7 @@ def build_matches(site, ph):
             pid = hid(f"{mt[0]}|{mt[1]}|{date}")
             open(os.path.join(out, pid + '.html'), 'w', encoding='utf-8').write(match_page(c, mt, date, ck.get(c['n'], {}), others, md.get('snap', date + 'T00:00')))
             idx[pid] = date; n += 1
-    cutoff = (datetime.date.fromisoformat(date) - datetime.timedelta(days=3)).isoformat()
+    cutoff = (datetime.date.fromisoformat(date) - datetime.timedelta(days=KEEP_DAYS)).isoformat()
     removed = 0
     for pid, d in list(idx.items()):
         if d < cutoff:
@@ -332,20 +335,43 @@ def main(site):
         name = hid(x['u']) + '.html'
         keep.add(name)
         open(os.path.join(out, name), 'w', encoding='utf-8').write(page(x, data['sources'], sums[x['u']].strip(), k, more))
-    removed = 0
-    for f in os.listdir(out):
-        if f.endswith('.html') and f not in keep:
-            os.remove(os.path.join(out, f)); removed += 1
-    midx = build_matches(site, ph)
     today = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=2)
-    urls = [f'  <url><loc>{BASE}</loc><lastmod>{today:%Y-%m-%d}</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>']
+    nidx_path = os.path.join(out, 'index.json')
+    try:
+        nidx = json.load(open(nidx_path, encoding='utf-8'))
+    except Exception:
+        nidx = {}
     for x in withs:
+        nidx[hid(x['u'])] = max(nidx.get(hid(x['u']), ''), f'{today:%Y-%m-%d}')
+    for f in os.listdir(out):  # pages already on disk but not yet tracked: start their clock today
+        if f.endswith('.html') and f[:-5] not in nidx:
+            nidx[f[:-5]] = f'{today:%Y-%m-%d}'
+    cutoff = (today.date() - datetime.timedelta(days=KEEP_DAYS)).isoformat()
+    removed = 0
+    for pid, d in list(nidx.items()):
+        if d < cutoff:
+            nidx.pop(pid)
+            fp = os.path.join(out, pid + '.html')
+            if os.path.exists(fp):
+                os.remove(fp); removed += 1
+    for pid in list(nidx):
+        if not os.path.exists(os.path.join(out, pid + '.html')):
+            nidx.pop(pid)
+    json.dump(nidx, open(nidx_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+    midx = build_matches(site, ph)
+    urls = [f'  <url><loc>{BASE}</loc><lastmod>{today:%Y-%m-%d}</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>']
+    listed = set()
+    for x in withs:
+        listed.add(hid(x['u']))
         urls.append(f'  <url><loc>{BASE}n/{hid(x["u"])}.html</loc><lastmod>{x["d"][:10]}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>')
+    for pid, d in sorted(nidx.items(), key=lambda kv: kv[1], reverse=True):
+        if pid not in listed:
+            urls.append(f'  <url><loc>{BASE}n/{pid}.html</loc><lastmod>{d}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>')
     for pid, d in sorted(midx.items(), key=lambda kv: kv[1], reverse=True):
         urls.append(f'  <url><loc>{BASE}m/{pid}.html</loc><lastmod>{d}</lastmod><changefreq>hourly</changefreq><priority>0.6</priority></url>')
     open(os.path.join(site, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
-    print(f'pages={len(keep)} removed={removed} with_crests={sum(1 for k in ks if k)} sitemap_urls={len(urls)}')
+    print(f'pages={len(keep)} archived={len(nidx) - len(keep)} removed={removed} with_crests={sum(1 for k in ks if k)} sitemap_urls={len(urls)}')
 
 
 if __name__ == '__main__':

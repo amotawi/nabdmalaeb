@@ -95,6 +95,12 @@ def main(site):
             ok += bool(name)
             fail += not name
     used = {it[5] for it in items if len(it) > 5}
+    # keep images still shown by archived story pages (n/*.html), whose links live on in Facebook posts
+    ndir = os.path.join(os.path.dirname(out_dir.rstrip('/')) or '.', 'n')
+    if os.path.isdir(ndir):
+        for f in os.listdir(ndir):
+            if f.endswith('.html'):
+                used.update(re.findall(r'img/([0-9a-f]{14}\.jpg)', open(os.path.join(ndir, f), encoding='utf-8').read()))
     removed = 0
     for n in os.listdir(out_dir):
         if n.endswith(".jpg") and n not in used:
